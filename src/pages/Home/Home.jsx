@@ -1,11 +1,14 @@
 import React from 'react'
 import Subscription from '../Subscription/Subscription';
+import Statics from './sections/Statics';
+import PricingSectionCards from './sections/PricingSec';
 
 function Home() {
   return (
     <>
       <div>Home</div>
-      <Subscription></Subscription>
+      <Statics></Statics>
+      <PricingSectionCards></PricingSectionCards>
     </>
   );
 }
