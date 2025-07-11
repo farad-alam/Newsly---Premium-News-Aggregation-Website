@@ -7,6 +7,7 @@ import ArticleDetails from '../pages/Article Details/ArticleDetails'
 import MyArticles from '../pages/My Articles/MyArticles'
 import PremiumArticles from '../pages/Premium Articles/PremiumArticles'
 import MyProfile from '../pages/My Profile/MyProfile'
+import Dashboard from '@/pages/Admin Pages/Dashboard/Dashboard'
 
 const router = createBrowserRouter([
     {
@@ -41,6 +42,12 @@ const router = createBrowserRouter([
             {
                 path : "/premium-article",
                 Component : PremiumArticles
+            },
+
+            // admin routes
+            {
+                path : "/admin/dashboard",
+                Component : Dashboard
             }
         ]
     }

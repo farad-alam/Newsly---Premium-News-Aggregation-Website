@@ -3,11 +3,17 @@ import { Avatar, AvatarImage } from "@/components/ui/avatar";
 export default function Statics() {
   return (
     <>
+      <div className="text-center my-20">
+        <h2 className="text-3xl font-bold">Our Impact in Numbers</h2>
+        <p className="text-muted-foreground mt-2">
+          See how our community is growing
+        </p>
+      </div>
       {/* Stats */}
-      <div className="container mx-auto px-4 md:px-6 2xl:max-w-[1400px] py-24 lg:py-32">
-        <div className="max-w-5xl px-4 xl:px-0 py-10 mx-auto">
+      <div className="mx-5">
+        <div className="max-w-5xl xl:px-0 mx-auto">
           <div className="border rounded-xl">
-            <div className="p-4 lg:p-8 rounded-xl">
+            <div className=" lg:p-8 rounded-xl py-8">
               <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-y-20 gap-x-12">
                 {/* Stats */}
                 <div className="relative text-center first:before:hidden before:absolute before:-top-full sm:before:top-1/2 before:start-1/2 sm:before:-start-6 before:w-px before:h-20 before:bg-border before:rotate-[60deg] sm:before:rotate-12 before:transform sm:before:-translate-y-1/2 before:-translate-x-1/2 sm:before:-translate-x-0 before:mt-3.5 sm:before:mt-0">

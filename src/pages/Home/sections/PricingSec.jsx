@@ -116,16 +116,17 @@ const planFeatures = [
 export default function PricingSectionCards() {
   return (
     <>
+      <div className="text-center my-20">
+        <h2 className="text-3xl font-bold">Choose Your Plan</h2>
+        <p className="text-muted-foreground mt-2">
+          Free vs Premium – What fits you best?
+        </p>
+      </div>
       {/* Pricing */}
-      <div className="container mx-auto px-4 md:px-6 2xl:max-w-[1400px] py-24 lg:py-32">
+      <div className="container mx-auto px-4 md:px-6 2xl:max-w-[1400px] pb-24 lg:pb-32">
         {/* Title */}
         <div className="max-w-2xl mx-auto text-center mb-10 lg:mb-14">
-          <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight transition-colors first:mt-0">
-            Pricing
-          </h2>
-          <p className="mt-1 text-muted-foreground">
-            Whatever your status, our offers evolve according to your needs.
-          </p>
+
         </div>
         {/* End Title */}
         {/* Switch */}

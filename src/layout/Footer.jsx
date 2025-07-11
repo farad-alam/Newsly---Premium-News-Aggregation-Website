@@ -1,9 +1,13 @@
 import React from 'react'
+import { Footer } from "@/components/ui/footer-section";
 
-function Footer() {
+function FooterSec() {
   return (
-    <div>Footer</div>
-  )
+    <div className="">
+     
+      <Footer />
+    </div>
+  );
 }
 
-export default Footer
+export default FooterSec

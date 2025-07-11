@@ -22,7 +22,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { ThemeProvider } from "@/components/theme-provider";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -34,14 +33,14 @@ const Navbar1 = ({
     title: "Newsly",
   },
   menu = [
-    { title: "Home", url: "#" },
+    { title: "Home", url: "/" },
     {
       title: "All Articles",
-      url: "#",
+      url: "/articles",
     },
     {
       title: "Add Articles",
-      url: "#",
+      url: "/add-article",
     },
     {
       title: "Subscription",
@@ -49,11 +48,15 @@ const Navbar1 = ({
     },
     {
       title: "My Articles",
-      url: "#",
+      url: "/my-articles",
     },
     {
       title: "Premium Articles",
-      url: "#",
+      url: "/premium-article",
+    },
+    {
+      title: "Dashboard",
+      url: "/admin/dashboard",
     },
   ],
   auth = {
@@ -94,7 +97,6 @@ const Navbar1 = ({
             </Button>
             <Avatar>
               <AvatarImage src="https://github.com/shadcn.png" />
-              
             </Avatar>
             <Button asChild size="sm">
               <a href={auth.logout.url}>{auth.logout.title}</a>
