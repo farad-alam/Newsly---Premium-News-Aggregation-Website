@@ -6,13 +6,14 @@ import { RouterProvider } from "react-router";
 import router from "./router/router.js";
 import { ThemeProvider } from "./components/theme-provider.jsx";
 import Root from "./layout/Root.jsx";
+import { ArticleProvider } from "./context/ArticleContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <ArticleProvider>
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-    <RouterProvider router={router}>
-        {/* <Root></Root> */}
-    </RouterProvider>
+        <RouterProvider router={router}>{/* <Root></Root> */}</RouterProvider>
       </ThemeProvider>
+    </ArticleProvider>
   </StrictMode>
 );

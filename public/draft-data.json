@@ -1,0 +1,188 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "The Future of Artificial Intelligence in Healthcare",
+      "image": "https://images.pexels.com/photos/3913025/pexels-photo-3913025.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "TechHealth",
+      "description": "Exploring how AI is revolutionizing medical diagnosis and treatment planning across the globe.",
+      "tags": ["AI", "Healthcare", "Technology", "Innovation"],
+      "isPremium": true,
+      "publishedDate": "2024-01-15",
+      "readTime": "8 min read"
+    },
+    {
+      "id": 1,
+      "title": "Revolutionary AI Technology Transforms Healthcare Industry",
+      "image": "/placeholder.svg?height=300&width=500",
+      "publisher": "TechNews Daily",
+      "publisherId": 1,
+      "description": "Artificial Intelligence is revolutionizing healthcare with breakthrough technologies that are improving patient outcomes and reducing costs. From diagnostic imaging to personalized treatment plans, AI is transforming how medical professionals approach patient care.",
+      "tags": ["AI", "Healthcare", "Technology", "Innovation"],
+      "status": "approved",
+      "isPremium": false,
+      "viewCount": 1250,
+      "authorId": 2,
+      "date": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Sustainable Living: Small Changes, Big Impact",
+      "image": "https://images.pexels.com/photos/1560065/pexels-photo-1560065.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "EcoLife",
+      "description": "Discover practical ways to reduce your carbon footprint and live more sustainably.",
+      "tags": ["Environment", "Sustainability", "Lifestyle"],
+      "isPremium": false,
+      "publishedDate": "2024-01-12",
+      "readTime": "5 min read"
+    },
+    {
+      "id": 3,
+      "title": "The Rise of Remote Work: Reshaping the Modern Workplace",
+      "image": "https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "WorkLife",
+      "description": "How remote work is changing company culture and employee productivity worldwide.",
+      "tags": ["Remote Work", "Business", "Technology", "Culture"],
+      "isPremium": true,
+      "publishedDate": "2024-01-10",
+      "readTime": "12 min read"
+    },
+    {
+      "id": 4,
+      "title": "Cryptocurrency Market Trends and Investment Strategies",
+      "image": "https://images.pexels.com/photos/7567486/pexels-photo-7567486.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "CryptoInsight",
+      "description": "A comprehensive guide to understanding cryptocurrency markets and making informed investments.",
+      "tags": ["Cryptocurrency", "Finance", "Investment", "Blockchain"],
+      "isPremium": true,
+      "publishedDate": "2024-01-08",
+      "readTime": "15 min read"
+    },
+    {
+      "id": 5,
+      "title": "Mental Health in the Digital Age",
+      "image": "https://images.pexels.com/photos/897817/pexels-photo-897817.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "MindWell",
+      "description": "Understanding the impact of technology on mental health and strategies for digital wellness.",
+      "tags": ["Mental Health", "Technology", "Wellness", "Psychology"],
+      "isPremium": false,
+      "publishedDate": "2024-01-05",
+      "readTime": "7 min read"
+    },
+    {
+      "id": 6,
+      "title": "The Evolution of Electric Vehicles",
+      "image": "https://images.pexels.com/photos/110844/pexels-photo-110844.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "AutoTech",
+      "description": "From Tesla to traditional automakers, how electric vehicles are transforming transportation.",
+      "tags": [
+        "Electric Vehicles",
+        "Technology",
+        "Environment",
+        "Transportation"
+      ],
+      "isPremium": false,
+      "publishedDate": "2024-01-03",
+      "readTime": "9 min read"
+    },
+    {
+      "id": 7,
+      "title": "Quantum Computing: The Next Technological Revolution",
+      "image": "https://images.pexels.com/photos/2148217/pexels-photo-2148217.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "QuantumTech",
+      "description": "Breaking down the complex world of quantum computing and its potential applications.",
+      "tags": ["Quantum Computing", "Technology", "Science", "Innovation"],
+      "isPremium": true,
+      "publishedDate": "2024-01-01",
+      "readTime": "20 min read"
+    },
+    {
+      "id": 8,
+      "title": "Plant-Based Nutrition: Health Benefits and Meal Planning",
+      "image": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "HealthyEats",
+      "description": "Complete guide to plant-based nutrition and creating balanced, delicious meals.",
+      "tags": ["Nutrition", "Health", "Plant-Based", "Lifestyle"],
+      "isPremium": false,
+      "publishedDate": "2023-12-28",
+      "readTime": "6 min read"
+    },
+    {
+      "id": 9,
+      "title": "Space Exploration: Mars Mission Updates",
+      "image": "https://images.pexels.com/photos/586063/pexels-photo-586063.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "SpaceNews",
+      "description": "Latest developments in Mars exploration missions and future space travel possibilities.",
+      "tags": ["Space", "Science", "Technology", "Exploration"],
+      "isPremium": true,
+      "publishedDate": "2023-12-25",
+      "readTime": "11 min read"
+    },
+    {
+      "id": 10,
+      "title": "Photography Tips for Beginners",
+      "image": "https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "PhotoPro",
+      "description": "Essential photography techniques and tips to improve your photo-taking skills.",
+      "tags": ["Photography", "Art", "Tutorial", "Creative"],
+      "isPremium": false,
+      "publishedDate": "2023-12-22",
+      "readTime": "8 min read"
+    },
+    {
+      "id": 11,
+      "title": "The Psychology of Consumer Behavior",
+      "image": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "BizPsych",
+      "description": "Understanding what drives consumer decisions and how businesses can adapt.",
+      "tags": ["Psychology", "Business", "Marketing", "Consumer"],
+      "isPremium": true,
+      "publishedDate": "2023-12-20",
+      "readTime": "14 min read"
+    },
+    {
+      "id": 12,
+      "title": "Climate Change: Global Impact and Solutions",
+      "image": "https://images.pexels.com/photos/1829980/pexels-photo-1829980.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "ClimateWatch",
+      "description": "Comprehensive analysis of climate change effects and potential solutions worldwide.",
+      "tags": ["Climate Change", "Environment", "Science", "Policy"],
+      "isPremium": false,
+      "publishedDate": "2023-12-18",
+      "readTime": "13 min read"
+    },
+    {
+      "id": 13,
+      "title": "Artificial Intelligence in Creative Industries",
+      "image": "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "CreativeAI",
+      "description": "How AI is transforming art, music, writing, and other creative fields.",
+      "tags": ["AI", "Creative", "Art", "Technology"],
+      "isPremium": true,
+      "publishedDate": "2023-12-15",
+      "readTime": "10 min read"
+    },
+    {
+      "id": 14,
+      "title": "Healthy Cooking on a Budget",
+      "image": "https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "BudgetChef",
+      "description": "Practical tips for preparing nutritious meals without breaking the bank.",
+      "tags": ["Cooking", "Health", "Budget", "Nutrition"],
+      "isPremium": false,
+      "publishedDate": "2023-12-12",
+      "readTime": "7 min read"
+    },
+    {
+      "id": 15,
+      "title": "The Future of Renewable Energy",
+      "image": "https://images.pexels.com/photos/2850347/pexels-photo-2850347.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "GreenEnergy",
+      "description": "Exploring breakthrough innovations in solar, wind, and other renewable energy sources.",
+      "tags": ["Renewable Energy", "Environment", "Technology", "Innovation"],
+      "isPremium": true,
+      "publishedDate": "2023-12-10",
+      "readTime": "16 min read"
+    }
+  ]
+}

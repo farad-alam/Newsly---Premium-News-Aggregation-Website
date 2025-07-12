@@ -1,0 +1,189 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "The Future of Artificial Intelligence in Healthcare",
+      "image": "https://images.pexels.com/photos/3913025/pexels-photo-3913025.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "TechHealth",
+      "description": "Exploring how AI is revolutionizing medical diagnosis and treatment planning across the globe.",
+      "longDescription": "Artificial Intelligence is transforming healthcare in unprecedented ways. From early disease detection using machine learning algorithms to robotic surgery assistance, AI technologies are becoming integral to modern medical practice. This comprehensive analysis explores the current applications, future possibilities, and ethical considerations surrounding AI in healthcare. We examine how neural networks are being trained to identify patterns in medical imaging that human eyes might miss, and how predictive analytics are helping doctors make more informed treatment decisions. The integration of AI in healthcare promises to reduce costs, improve patient outcomes, and make quality medical care more accessible worldwide.",
+      "tags": ["AI", "Healthcare", "Technology", "Innovation"],
+      "isPremium": true,
+      "publishedDate": "2024-01-15",
+      "readTime": "8 min read"
+    },
+    {
+      "id": 2,
+      "title": "Sustainable Living: Small Changes, Big Impact",
+      "image": "https://images.pexels.com/photos/1560065/pexels-photo-1560065.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "EcoLife",
+      "description": "Discover practical ways to reduce your carbon footprint and live more sustainably.",
+      "longDescription": "Living sustainably doesn't require dramatic life changes. Small daily actions—like reducing plastic use, conserving energy, choosing eco-friendly products, and supporting local agriculture—can collectively lead to a significant environmental impact. This article outlines realistic and effective strategies for embracing a more sustainable lifestyle, regardless of budget or location. It also discusses how individual behavior changes can drive broader societal transformations toward environmental responsibility.",
+      "tags": ["Environment", "Sustainability", "Lifestyle"],
+      "isPremium": false,
+      "publishedDate": "2024-01-12",
+      "readTime": "5 min read"
+    },
+    {
+      "id": 3,
+      "title": "The Rise of Remote Work: Reshaping the Modern Workplace",
+      "image": "https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "WorkLife",
+      "description": "How remote work is changing company culture and employee productivity worldwide.",
+      "longDescription": "Remote work has evolved from a pandemic necessity into a permanent shift in the global workforce. This article explores how organizations are adapting their policies, infrastructure, and cultures to support remote employees. It delves into productivity trends, communication tools, mental health challenges, and the impact on work-life balance. As hybrid models become more common, companies must rethink leadership, collaboration, and performance measurement.",
+      "tags": ["Remote Work", "Business", "Technology", "Culture"],
+      "isPremium": true,
+      "publishedDate": "2024-01-10",
+      "readTime": "12 min read"
+    },
+    {
+      "id": 4,
+      "title": "Cryptocurrency Market Trends and Investment Strategies",
+      "image": "https://images.pexels.com/photos/7567486/pexels-photo-7567486.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "CryptoInsight",
+      "description": "A comprehensive guide to understanding cryptocurrency markets and making informed investments.",
+      "longDescription": "Cryptocurrency markets are volatile yet full of opportunities. This guide examines current market trends, including the rise of altcoins, stablecoins, and blockchain-based financial services. It also explores strategic approaches to investing in crypto, including diversification, risk management, and long-term versus short-term holding strategies. Regulatory developments and security considerations are also addressed to help investors navigate this rapidly evolving space.",
+      "tags": ["Cryptocurrency", "Finance", "Investment", "Blockchain"],
+      "isPremium": true,
+      "publishedDate": "2024-01-08",
+      "readTime": "15 min read"
+    },
+    {
+      "id": 5,
+      "title": "Mental Health in the Digital Age",
+      "image": "https://images.pexels.com/photos/897817/pexels-photo-897817.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "MindWell",
+      "description": "Understanding the impact of technology on mental health and strategies for digital wellness.",
+      "longDescription": "Technology has transformed how we connect, work, and relax—but it's also introduced new mental health challenges. Constant notifications, social media pressure, and digital fatigue can contribute to anxiety and burnout. This article discusses the psychological effects of digital overload and offers evidence-based strategies for achieving digital wellness. Topics include mindfulness practices, screen-time management, and creating tech-free spaces.",
+      "tags": ["Mental Health", "Technology", "Wellness", "Psychology"],
+      "isPremium": false,
+      "publishedDate": "2024-01-05",
+      "readTime": "7 min read"
+    },
+    {
+      "id": 6,
+      "title": "The Evolution of Electric Vehicles",
+      "image": "https://images.pexels.com/photos/110844/pexels-photo-110844.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "AutoTech",
+      "description": "From Tesla to traditional automakers, how electric vehicles are transforming transportation.",
+      "longDescription": "Electric vehicles (EVs) are at the forefront of a global transportation revolution. With advancements in battery technology, charging infrastructure, and sustainability policies, EVs are becoming more accessible and efficient. This article explores the historical evolution of EVs, major industry players, and the environmental and economic impacts of the shift away from internal combustion engines. It also discusses future challenges, including raw material sourcing and the role of government incentives.",
+      "tags": [
+        "Electric Vehicles",
+        "Technology",
+        "Environment",
+        "Transportation"
+      ],
+      "isPremium": false,
+      "publishedDate": "2024-01-03",
+      "readTime": "9 min read"
+    },
+    {
+      "id": 7,
+      "title": "Quantum Computing: The Next Technological Revolution",
+      "image": "https://images.pexels.com/photos/2148217/pexels-photo-2148217.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "QuantumTech",
+      "description": "Breaking down the complex world of quantum computing and its potential applications.",
+      "longDescription": "Quantum computing promises to solve problems that are currently impossible for classical computers. By harnessing the principles of quantum mechanics—superposition, entanglement, and quantum tunneling—these machines can perform complex calculations at unprecedented speeds. This article explores how quantum computing works, its current limitations, and potential use cases in cryptography, medicine, finance, and materials science.",
+      "tags": ["Quantum Computing", "Technology", "Science", "Innovation"],
+      "isPremium": true,
+      "publishedDate": "2024-01-01",
+      "readTime": "20 min read"
+    },
+    {
+      "id": 8,
+      "title": "Plant-Based Nutrition: Health Benefits and Meal Planning",
+      "image": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "HealthyEats",
+      "description": "Complete guide to plant-based nutrition and creating balanced, delicious meals.",
+      "longDescription": "Adopting a plant-based diet can offer a range of health benefits, including improved heart health, weight management, and reduced risk of chronic diseases. This guide provides an overview of essential nutrients, meal planning tips, and delicious recipes that make it easy to get started. Learn how to ensure you're getting enough protein, iron, and vitamin B12 while enjoying a variety of whole, nutrient-dense foods.",
+      "tags": ["Nutrition", "Health", "Plant-Based", "Lifestyle"],
+      "isPremium": false,
+      "publishedDate": "2023-12-28",
+      "readTime": "6 min read"
+    },
+    {
+      "id": 9,
+      "title": "Space Exploration: Mars Mission Updates",
+      "image": "https://images.pexels.com/photos/586063/pexels-photo-586063.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "SpaceNews",
+      "description": "Latest developments in Mars exploration missions and future space travel possibilities.",
+      "longDescription": "Humanity’s quest to reach Mars is advancing rapidly, with new rovers, orbiters, and crewed mission plans from NASA, SpaceX, and international space agencies. This article provides updates on current missions, such as Perseverance and future Mars colonization projects. It also examines the scientific discoveries being made, including evidence of ancient water and potential biosignatures, and the challenges of sustaining human life on the Red Planet.",
+      "tags": ["Space", "Science", "Technology", "Exploration"],
+      "isPremium": true,
+      "publishedDate": "2023-12-25",
+      "readTime": "11 min read"
+    },
+    {
+      "id": 10,
+      "title": "Photography Tips for Beginners",
+      "image": "https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "PhotoPro",
+      "description": "Essential photography techniques and tips to improve your photo-taking skills.",
+      "longDescription": "Getting started with photography can be exciting and overwhelming. This beginner’s guide covers foundational concepts like the exposure triangle (ISO, shutter speed, aperture), composition techniques, and the importance of lighting. Whether you're using a smartphone or DSLR, this article offers practical advice and creative ideas to help you capture compelling images and start building your own photography style.",
+      "tags": ["Photography", "Art", "Tutorial", "Creative"],
+      "isPremium": false,
+      "publishedDate": "2023-12-22",
+      "readTime": "8 min read"
+    },
+    {
+      "id": 11,
+      "title": "The Psychology of Consumer Behavior",
+      "image": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "BizPsych",
+      "description": "Understanding what drives consumer decisions and how businesses can adapt.",
+      "longDescription": "Consumer behavior is influenced by a mix of psychological, social, and cultural factors. This article examines how emotions, cognitive biases, social proof, and marketing tactics shape purchasing decisions. It also explores how businesses can use consumer psychology to improve product design, advertising, and customer retention strategies. Real-world case studies are included to highlight successful behavioral marketing campaigns.",
+      "tags": ["Psychology", "Business", "Marketing", "Consumer"],
+      "isPremium": true,
+      "publishedDate": "2023-12-20",
+      "readTime": "14 min read"
+    },
+    {
+      "id": 12,
+      "title": "Climate Change: Global Impact and Solutions",
+      "image": "https://images.pexels.com/photos/1829980/pexels-photo-1829980.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "ClimateWatch",
+      "description": "Comprehensive analysis of climate change effects and potential solutions worldwide.",
+      "longDescription": "Climate change is one of the most pressing global challenges, affecting weather patterns, sea levels, and biodiversity. This article reviews scientific findings on the causes and consequences of global warming, with a focus on regional and sector-specific impacts. It also explores solutions such as renewable energy, carbon pricing, reforestation, and climate policy frameworks like the Paris Agreement.",
+      "tags": ["Climate Change", "Environment", "Science", "Policy"],
+      "isPremium": false,
+      "publishedDate": "2023-12-18",
+      "readTime": "13 min read"
+    },
+    {
+      "id": 13,
+      "title": "Artificial Intelligence in Creative Industries",
+      "image": "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "CreativeAI",
+      "description": "How AI is transforming art, music, writing, and other creative fields.",
+      "longDescription": "Artificial Intelligence is no longer confined to technical applications—it’s making waves in creative industries too. AI-powered tools are helping artists generate music, writers create compelling content, and designers automate visual concepts. This article explores the opportunities and debates around AI creativity, copyright, and the shifting role of human creators in the digital age.",
+      "tags": ["AI", "Creative", "Art", "Technology"],
+      "isPremium": true,
+      "publishedDate": "2023-12-15",
+      "readTime": "10 min read"
+    },
+    {
+      "id": 14,
+      "title": "Healthy Cooking on a Budget",
+      "image": "https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "BudgetChef",
+      "description": "Practical tips for preparing nutritious meals without breaking the bank.",
+      "longDescription": "Eating healthy doesn’t have to be expensive. With smart planning, bulk buying, and simple recipes, you can maintain a balanced diet while saving money. This article offers a guide to affordable, nutritious cooking—complete with grocery shopping tips, meal prepping advice, and cost-saving substitutions for common ingredients.",
+      "tags": ["Cooking", "Health", "Budget", "Nutrition"],
+      "isPremium": false,
+      "publishedDate": "2023-12-12",
+      "readTime": "7 min read"
+    },
+    {
+      "id": 15,
+      "title": "The Future of Renewable Energy",
+      "image": "https://images.pexels.com/photos/2850347/pexels-photo-2850347.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "publisher": "GreenEnergy",
+      "description": "Exploring breakthrough innovations in solar, wind, and other renewable energy sources.",
+      "longDescription": "Renewable energy technologies are advancing rapidly, offering promising alternatives to fossil fuels. This article examines the latest breakthroughs in solar panels, wind turbines, energy storage, and smart grid systems. It also highlights policy shifts, market trends, and international efforts to achieve carbon neutrality. The transition to clean energy is not only vital for the planet but also opens up new economic and employment opportunities.",
+      "tags": ["Renewable Energy", "Environment", "Technology", "Innovation"],
+      "isPremium": true,
+      "publishedDate": "2023-12-10",
+      "readTime": "16 min read"
+    }
+  ]
+}

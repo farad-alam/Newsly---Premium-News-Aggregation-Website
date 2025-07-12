@@ -27,7 +27,7 @@ const router = createBrowserRouter([
                 Component : AllArticles
             },
             {
-                path : "/article/:articleID",
+                path : "/article/:id",
                 Component : ArticleDetails
             },
             {
