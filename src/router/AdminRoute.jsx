@@ -1,7 +1,7 @@
 import React from "react";
 import { Navigate } from "react-router-dom";
-import { useAuth } from "@context/AuthContext";
-
+import { useAuth } from "@/context/AuthContext";
+ import { toast } from "react-toastify";
 const AdminRoute = ({ children }) => {
   const { user, loading } = useAuth();
 
@@ -14,7 +14,8 @@ const AdminRoute = ({ children }) => {
   }
 
   if (!user || user.role !== "admin") {
-    return <Navigate to="/" replace />;
+    toast.warning("Only Admin Can Access this route!")
+    return <Navigate to="/login" replace />;
   }
 
   return children;
