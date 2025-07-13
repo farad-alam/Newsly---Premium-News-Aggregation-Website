@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/sheet";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useAuth } from "@/context/AuthContext";
 
 const Navbar1 = ({
   logo = {
@@ -33,7 +34,6 @@ const Navbar1 = ({
     title: "Newsly",
   },
   menu = [
-    { title: "Home", url: "/" },
     {
       title: "All Articles",
       url: "/articles",
@@ -51,12 +51,8 @@ const Navbar1 = ({
       url: "/my-articles",
     },
     {
-      title: "Premium Articles",
-      url: "/premium-article",
-    },
-    {
-      title: "Dashboard",
-      url: "/admin",
+      title: "My Profile",
+      url: "/profile",
     },
   ],
   auth = {
@@ -65,12 +61,22 @@ const Navbar1 = ({
     logout: { title: "Logout", url: "#" },
   },
 }) => {
+  const defaultAvater = "https://img.lovepik.com/png/20231125/man-avatar-image-for-profile-child-diverse-guy_693690_wh860.png"
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <>
+        <div className="loader">Loading...</div>
+      </>
+    );
+  }
   return (
     <section className="">
       <div className="container">
         {/* Desktop Menu */}
-        <nav className="hidden justify-between lg:flex">
-          <div className="flex items-center gap-6">
+        <nav className="hidden items-center justify-between lg:flex">
+          {/* Left side: Logo + Menu */}
+          <div className="flex items-center gap-10">
             {/* Logo */}
             <a href={logo.url} className="flex items-center gap-2">
               <img src={logo.src} className="max-h-8" alt={logo.alt} />
@@ -79,29 +85,77 @@ const Navbar1 = ({
               </span>
             </a>
             {/* Menu items */}
-            <div className="flex items-center">
-              <NavigationMenu>
-                <NavigationMenuList>
-                  {menu.map((item) => renderMenuItem(item))}
-                </NavigationMenuList>
-              </NavigationMenu>
-            </div>
+            <NavigationMenu>
+              <NavigationMenuList className="flex gap-2">
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    href="/"
+                    className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+                  >
+                    Home
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                {user && menu.map((item) => renderMenuItem(item))}
+                {/* if user have primium subcription */}
+                {user.premiumStatus && (
+                  <>
+                    <NavigationMenuItem>
+                      <NavigationMenuLink
+                        href="/premium-article"
+                        className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+                      >
+                        Premium Articles
+                      </NavigationMenuLink>
+                    </NavigationMenuItem>
+                  </>
+                )}
+                {/* If user admin then diaply dasbord menu */}
+                {user?.role === "admin" ? (
+                  <>
+                    <NavigationMenuItem>
+                      <NavigationMenuLink
+                        href="/admin"
+                        className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+                      >
+                        Dashboard
+                      </NavigationMenuLink>
+                    </NavigationMenuItem>
+                  </>
+                ) : (
+                  ""
+                )}
+              </NavigationMenuList>
+            </NavigationMenu>
           </div>
-          {/* Auth Buttons */}
-          <div className="flex gap-2">
-            <Button asChild variant="outline" size="sm">
-              <a href={auth.login.url}>{auth.login.title}</a>
-            </Button>
-            <Button asChild size="sm">
-              <a href={auth.signup.url}>{auth.signup.title}</a>
-            </Button>
-            <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" />
-            </Avatar>
-            <Button asChild size="sm">
-              <a href={auth.logout.url}>{auth.logout.title}</a>
-            </Button>
-            <ModeToggle></ModeToggle>
+
+          {/* Right side: Auth buttons */}
+          <div className="flex items-center gap-2">
+            {user ? (
+              <>
+                <Avatar>
+                  <a href="/profile">
+                    <AvatarImage
+                      src={user?.photo || defaultAvater}
+                      alt={user?.name || "User Avatar"}
+                    />
+                  </a>
+                </Avatar>
+                <Button asChild size="sm">
+                  <a href={auth.logout.url}>{auth.logout.title}</a>
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button asChild variant="outline" size="sm">
+                  <a href={auth.login.url}>{auth.login.title}</a>
+                </Button>
+                <Button asChild size="sm">
+                  <a href={auth.signup.url}>{auth.signup.title}</a>
+                </Button>
+              </>
+            )}
+
+            <ModeToggle />
           </div>
         </nav>
 
