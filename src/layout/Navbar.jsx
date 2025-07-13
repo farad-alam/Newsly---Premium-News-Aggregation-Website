@@ -44,7 +44,7 @@ const Navbar1 = ({
     },
     {
       title: "Subscription",
-      url: "#",
+      url: "/subscription",
     },
     {
       title: "My Articles",
@@ -60,7 +60,7 @@ const Navbar1 = ({
     },
   ],
   auth = {
-    login: { title: "Login", url: "#" },
+    login: { title: "Login", url: "/login" },
     signup: { title: "Sign up", url: "#" },
     logout: { title: "Logout", url: "#" },
   },

@@ -17,12 +17,12 @@ export const ArticleProvider = ({ children }) => {
   useEffect(() => {
     // Load articles from localStorage or use default data
     async function fetchArticles() {
-        const response = await fetch("/articles-data.json");
-        const data = await response.json();
-        console.log(data);
-        setArticles(data.articles)
+      const response = await fetch("/articles-data.json");
+      const data = await response.json();
+      console.log(data);
+      setArticles(data.articles);
     }
-    fetchArticles()
+    fetchArticles();
   }, []);
 
   useEffect(() => {
@@ -51,6 +51,11 @@ export const ArticleProvider = ({ children }) => {
       .sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0))
       .slice(0, 5);
   };
+  const deleteArticle = (articleId) => {
+    setArticles((prevArticles) =>
+      prevArticles.filter((article) => article.id !== parseInt(articleId))
+    );
+  };
 
   return (
     <ArticleContext.Provider
@@ -59,6 +64,7 @@ export const ArticleProvider = ({ children }) => {
         incrementViewCount,
         getArticleById,
         getTrendingArticles,
+        deleteArticle,
       }}
     >
       {children}

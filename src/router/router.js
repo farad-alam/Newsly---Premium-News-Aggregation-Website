@@ -8,6 +8,9 @@ import MyArticles from '../pages/My Articles/MyArticles'
 import PremiumArticles from '../pages/Premium Articles/PremiumArticles'
 import MyProfile from '../pages/My Profile/MyProfile'
 import Dashboard from '@/pages/Admin Pages/Dashboard/Dashboard'
+import Login from '@/pages/auth/Login'
+import Subscription from '@/pages/Subscription/Subscription'
+import Payment from '@/pages/Payment/Payment'
 
 const router = createBrowserRouter([
     {
@@ -42,6 +45,19 @@ const router = createBrowserRouter([
             {
                 path : "/premium-article",
                 Component : PremiumArticles
+            },
+            {
+                path : "/subscription",
+                Component : Subscription
+            },
+            {
+                path : "/payment",
+                Component : Payment
+            },
+            // auth routes
+            {
+                path : "/login",
+                Component : Login
             },
 
             // admin routes
