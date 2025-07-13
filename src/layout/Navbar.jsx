@@ -56,7 +56,7 @@ const Navbar1 = ({
     },
     {
       title: "Dashboard",
-      url: "/admin/dashboard",
+      url: "/admin",
     },
   ],
   auth = {

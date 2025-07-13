@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "TechNews Daily",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 2,
+    "name": "Global Times",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 3,
+    "name": "Sports Central",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 4,
+    "name": "Health & Wellness",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 5,
+    "name": "Business Insider",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 6,
+    "name": "Entertainment Weekly",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 7,
+    "name": "Science Today",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 8,
+    "name": "Travel Explorer",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 9,
+    "name": "Food & Culture",
+    "logo": "/placeholder.svg?height=40&width=40"
+  },
+  {
+    "id": 10,
+    "name": "Auto Review",
+    "logo": "/placeholder.svg?height=40&width=40"
+  }
+]

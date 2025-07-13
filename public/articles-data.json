@@ -222,7 +222,7 @@
       "longDescription": "Eating healthy doesn\u2019t have to be expensive. With smart planning, bulk buying, and simple recipes, you can maintain a balanced diet while saving money. This article offers a guide to affordable, nutritious cooking\u2014complete with grocery shopping tips, meal prepping advice, and cost-saving substitutions for common ingredients.",
       "tags": ["Cooking", "Health", "Budget", "Nutrition"],
       "isPremium": false,
-      "publishedDate": "2023-12-12",
+      "publishedDate": "2025-06-12",
       "readTime": "7 min read",
       "publisherId": 4,
       "viewCount": 1934,
@@ -238,26 +238,13 @@
       "longDescription": "Renewable energy technologies are advancing rapidly, offering promising alternatives to fossil fuels. This article examines the latest breakthroughs in solar panels, wind turbines, energy storage, and smart grid systems. It also highlights policy shifts, market trends, and international efforts to achieve carbon neutrality. The transition to clean energy is not only vital for the planet but also opens up new economic and employment opportunities.",
       "tags": ["Renewable Energy", "Environment", "Technology", "Innovation"],
       "isPremium": true,
-      "publishedDate": "2023-12-10",
+      "publishedDate": "2025-06-10",
       "readTime": "16 min read",
       "publisherId": 3,
       "viewCount": 1857,
       "authorId": 2,
       "status": "declined"
-    },
-    {
-      "id": 1,
-      "title": "Revolutionary AI Technology Transforms Healthcare Industry",
-      "image": "/placeholder.svg?height=300&width=500",
-      "publisher": "TechNews Daily",
-      "publisherId": 1,
-      "description": "Artificial Intelligence is revolutionizing healthcare with breakthrough technologies that are improving patient outcomes and reducing costs. From diagnostic imaging to personalized treatment plans, AI is transforming how medical professionals approach patient care.",
-      "tags": ["AI", "Healthcare", "Technology", "Innovation"],
-      "status": "approved",
-      "isPremium": false,
-      "viewCount": 1250,
-      "authorId": 2,
-      "date": "2024-01-15T10:30:00Z"
     }
+    
   ]
 }
