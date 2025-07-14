@@ -17,6 +17,7 @@ import AdminAllArticles from "@/pages/Admin Pages/All Articles/AdminAllArticles"
 import AddPublisher from "@/pages/Admin Pages/Add Publisher/AddPublisher";
 import AdminRoute from "./AdminRoute";
 import PrivateRoute from "./PrivateRoute";
+import Signup from "@/pages/auth/Signup";
 
 const router = createBrowserRouter([
   {
@@ -95,6 +96,10 @@ const router = createBrowserRouter([
       {
         path: "/login",
         Component: Login,
+      },
+      {
+        path: "/signup",
+        Component: Signup,
       },
     ],
   },

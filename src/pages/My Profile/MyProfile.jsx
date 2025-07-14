@@ -17,13 +17,13 @@ function MyProfile() {
         {/* Profile Header */}
         <div className="flex flex-col md:flex-row items-center gap-6">
           <img
-            src={user.photo}
-            alt={user.name}
+            src={user.photoURL}
+            alt={user.displayName}
             className="w-32 h-32 rounded-full border-4 border-blue-500 shadow-md"
           />
           <div className="text-center md:text-left">
             <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-              {user.name}
+              {user.displayName}
             </h1>
             <p className="text-gray-600 dark:text-gray-300">{user.email}</p>
             <div className="mt-2 flex gap-2 justify-center md:justify-start">

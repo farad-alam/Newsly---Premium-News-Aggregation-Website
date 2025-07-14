@@ -1,4 +1,18 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
+
+import auth from "../firebase/firebase.config";
+// Google provider
+const googleProvider = new GoogleAuthProvider();
 
 const AuthContext = createContext();
 
@@ -10,53 +24,77 @@ export const useAuth = () => {
   return context;
 };
 
+// AUTH PROVIDER
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
+  const [isLoading, setisLoading] = useState(true);
 
-  useEffect(() => {
-    // Simulate checking for existing session
-    const savedUser = localStorage.getItem("currentUser");
-    if (savedUser) {
-         const parsedUser = JSON.parse(savedUser);
-         // Check if premium subscription has expired
-         checkPremiumExpiry(parsedUser);
-      setUser(parsedUser);
-    }
-    setLoading(false);
-  }, []);
-
-    const checkPremiumExpiry = (userData) => {
-      if (userData.premiumTaken && Date.now() > userData.premiumTaken) {
-        userData.premiumStatus = false;
-        userData.premiumTaken = null;
-        localStorage.setItem("currentUser", JSON.stringify(userData));
-      }
-    };
-
-  const login = async (email, password) => {
-    // Simulate API call
-    try {
-      const response = await fetch("/users.json");
-      const users = await response.json();
-      console.log(users);
-
-      const foundUser = users.find((u) => u.email === email);
-      console.log(foundUser);
-      if (foundUser) {
-        checkPremiumExpiry(foundUser);
-        // In a real app, you'd verify the password here
-        setUser(foundUser);
-        localStorage.setItem("currentUser", JSON.stringify(foundUser));
-        return { success: true };
-      } else {
-        return { success: false, error: "Invalid credentials" };
-      }
-    } catch (error) {
-      return { success: false, error: "Login failed" };
-    }
+  const register = (email, password) => {
+    setisLoading(true);
+    return createUserWithEmailAndPassword(auth, email, password).finally(() =>
+      setisLoading(false)
+    );
+  };
+  const updateUserProfile = (name, imgURL) => {
+    setisLoading(true);
+    return updateProfile(auth.currentUser, {
+      displayName: name,
+      photoURL: imgURL,
+    }).finally(() => {
+      setisLoading(false);
+    });
   };
 
+  const login = (email, password) => {
+    setisLoading(true);
+    return signInWithEmailAndPassword(auth, email, password).finally(() => {
+      // console.log(user);
+      return setisLoading(false);
+    });
+  };
+  const logout = () => {
+    setisLoading(true);
+    return signOut(auth);
+  };
+
+  const signWithGoogle = () => {
+    setisLoading(true);
+    return signInWithPopup(auth, googleProvider).finally(() =>
+      setisLoading(false)
+    );
+  };
+
+  const resetPasswordEmail = (email) => {
+    return sendPasswordResetEmail(auth, email);
+  };
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setUser(user);
+        setisLoading(false);
+        // console.log(user);
+      } else {
+        setUser(null);
+        setisLoading(false);
+      }
+    });
+
+    return () => {
+      unsubscribe();
+    };
+  }, []);
+
+
+  const checkPremiumExpiry = (userData) => {
+    if (userData.premiumTaken && Date.now() > userData.premiumTaken) {
+      userData.premiumStatus = false;
+      userData.premiumTaken = null;
+      localStorage.setItem("currentUser", JSON.stringify(userData));
+    }
+  };
   const updateUserPremium = (subscriptionPeriod) => {
     const now = Date.now();
     let expiryTime;
@@ -85,49 +123,99 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem("currentUser", JSON.stringify(updatedUser));
   };
 
-  const register = async (userData) => {
-    // Simulate API call
-    try {
-      const newUser = {
-        id: Date.now(),
-        ...userData,
-        role: "user",
-        premiumStatus: false,
-        joinDate: new Date().toISOString(),
-        photo: "/placeholder.svg?height=100&width=100",
-      };
 
-      setUser(newUser);
-      localStorage.setItem("currentUser", JSON.stringify(newUser));
-      return { success: true };
-    } catch (error) {
-      return { success: false, error: "Registration failed" };
-    }
-  };
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("currentUser");
-  };
+  // old methods --------->>>>>>>>>
+  // useEffect(() => {
+  //   // Simulate checking for existing session
+  //   const savedUser = localStorage.getItem("currentUser");
+  //   if (savedUser) {
+  //     const parsedUser = JSON.parse(savedUser);
+  //     // Check if premium subscription has expired
+  //     checkPremiumExpiry(parsedUser);
+  //     setUser(parsedUser);
+  //   }
+  //   setLoading(false);
+  // }, []);
 
-  const updateProfile = (updatedData) => {
-    const updatedUser = { ...user, ...updatedData };
-    setUser(updatedUser);
-    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
-  };
+  // const login = async (email, password) => {
+  //   // Simulate API call
+  //   try {
+  //     const response = await fetch("/users.json");
+  //     const users = await response.json();
+  //     console.log(users);
 
+  //     const foundUser = users.find((u) => u.email === email);
+  //     console.log(foundUser);
+  //     if (foundUser) {
+  //       checkPremiumExpiry(foundUser);
+  //       // In a real app, you'd verify the password here
+  //       setUser(foundUser);
+  //       localStorage.setItem("currentUser", JSON.stringify(foundUser));
+  //       return { success: true };
+  //     } else {
+  //       return { success: false, error: "Invalid credentials" };
+  //     }
+  //   } catch (error) {
+  //     return { success: false, error: "Login failed" };
+  //   }
+  // };
+
+
+
+  // const register = async (userData) => {
+  //   // Simulate API call
+  //   try {
+  //     const newUser = {
+  //       id: Date.now(),
+  //       ...userData,
+  //       role: "user",
+  //       premiumStatus: false,
+  //       joinDate: new Date().toISOString(),
+  //       photo: "/placeholder.svg?height=100&width=100",
+  //     };
+
+  //     setUser(newUser);
+  //     localStorage.setItem("currentUser", JSON.stringify(newUser));
+  //     return { success: true };
+  //   } catch (error) {
+  //     return { success: false, error: "Registration failed" };
+  //   }
+  // };
+
+  // const logout = () => {
+  //   setUser(null);
+  //   localStorage.removeItem("currentUser");
+  // };
+
+  // const updateProfile = (updatedData) => {
+  //   const updatedUser = { ...user, ...updatedData };
+  //   setUser(updatedUser);
+  //   localStorage.setItem("currentUser", JSON.stringify(updatedUser));
+  // };
+console.log(user);
   const value = {
+    auth,
+    isLoading,
     user,
-    login,
     register,
+    login,
     logout,
-    updateProfile,
-    loading,
-    isAuthenticated: !!user,
-    isAdmin: user?.role === "admin",
-    isPremium: user?.premiumStatus || false,
-    updateUserPremium,
-    checkPremiumExpiry
+    signWithGoogle,
+    updateUserProfile,
+    resetPasswordEmail,
+
+    // user,
+    // login,
+    // register,
+    // logout,
+    // updateProfile,
+    // loading,
+    // isAuthenticated: !!user,
+    // isAdmin: user?.role === "admin",
+    // isPremium: user?.premiumStatus || false,
+    // updateUserPremium,
+    // checkPremiumExpiry,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

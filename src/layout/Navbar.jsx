@@ -25,6 +25,7 @@ import {
 import { ModeToggle } from "@/components/mode-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuth } from "@/context/AuthContext";
+import Loading from "@/components/Loading";
 
 const Navbar1 = ({
   logo = {
@@ -57,18 +58,15 @@ const Navbar1 = ({
   ],
   auth = {
     login: { title: "Login", url: "/login" },
-    signup: { title: "Sign up", url: "#" },
+    signup: { title: "Sign up", url: "/signup" },
     logout: { title: "Logout", url: "#" },
   },
 }) => {
-  const defaultAvater = "https://img.lovepik.com/png/20231125/man-avatar-image-for-profile-child-diverse-guy_693690_wh860.png"
-  const { user, loading } = useAuth();
-  if (loading) {
-    return (
-      <>
-        <div className="loader">Loading...</div>
-      </>
-    );
+  const defaultAvater =
+    "https://img.lovepik.com/png/20231125/man-avatar-image-for-profile-child-diverse-guy_693690_wh860.png";
+  const { user, isLoading, logout } = useAuth();
+  if (isLoading) {
+    return <Loading />;
   }
   return (
     <section className="">
@@ -97,7 +95,7 @@ const Navbar1 = ({
                 </NavigationMenuItem>
                 {user && menu.map((item) => renderMenuItem(item))}
                 {/* if user have primium subcription */}
-                {user.premiumStatus && (
+                {user?.premiumStatus && (
                   <>
                     <NavigationMenuItem>
                       <NavigationMenuLink
@@ -135,13 +133,18 @@ const Navbar1 = ({
                 <Avatar>
                   <a href="/profile">
                     <AvatarImage
-                      src={user?.photo || defaultAvater}
-                      alt={user?.name || "User Avatar"}
+                      src={user?.photoURL || defaultAvater}
+                      alt={user?.displayName || "User Avatar"}
                     />
                   </a>
                 </Avatar>
-                <Button asChild size="sm">
-                  <a href={auth.logout.url}>{auth.logout.title}</a>
+                <Button
+                  className="cursor-pointer"
+                  onClick={logout}
+                  asChild
+                  size="sm"
+                >
+                  <p>{auth.logout.title}</p>
                 </Button>
               </>
             ) : (

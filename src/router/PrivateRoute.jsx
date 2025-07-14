@@ -3,9 +3,9 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
  import { toast } from "react-toastify";
 const PrivateRoute = ({ children }) => {
-  const { user, loading } = useAuth();
+  const { user, isLoading } = useAuth();
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-lg">Loading...</div>
