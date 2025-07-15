@@ -64,7 +64,7 @@ const Signup = () => {
     updateUserProfile,
     isLoading,
     signWithGoogle,
-    user,
+    addDbDataToUser
   } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -104,6 +104,7 @@ const Signup = () => {
       // if registerd then update with name and photo
       try {
         await updateUserProfile(data.name, data.photoURL || defaultPhoto);
+
         const userData = {
           name: data.name,
           email: data.email,
@@ -114,8 +115,10 @@ const Signup = () => {
           joinDate: new Date(),
           fitebaseUserID: newUser.user.uid,
         };
+
         const dbuser = await createUser(userData);
         console.log("dbuser",dbuser);
+
         if (!dbuser.success) {
           Swal.fire({
             icon: "error",
@@ -159,7 +162,33 @@ const Signup = () => {
 
   const handleGoogleSignup = async () => {
     try {
-      await signWithGoogle();
+      const signinUser = await signWithGoogle();
+      console.log("signinUse",signinUser);
+
+      const userData = {
+        name: signinUser.user.displayName,
+        email: signinUser.user.email,
+        photo: signinUser.user.photoURL || defaultPhoto,
+        role: "user",
+        premiumStatus: false,
+        premiumTaken: null,
+        joinDate: new Date(),
+        fitebaseUserID: signinUser.user.uid,
+      };
+
+      const dbuser = await createUser(userData);
+      console.log("dbuser", dbuser);
+
+      if (!dbuser.success) {
+         console.log("Showing SweetAlert");
+        Swal.fire({
+          icon: "error",
+          title: "Account creation failed on database",
+          text: dbuser.error,
+          timer: 2000,
+          showConfirmButton: false,
+        });
+      }
       Swal.fire({
         icon: "success",
         title: "Welcome back!",

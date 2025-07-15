@@ -28,16 +28,16 @@ function MyProfile() {
             <p className="text-gray-600 dark:text-gray-300">{user.email}</p>
             <div className="mt-2 flex gap-2 justify-center md:justify-start">
               <span className="px-3 py-1 text-sm rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
-                Role: {user.role}
+                Role: {user.dbdata.role}
               </span>
               <span
                 className={`px-3 py-1 text-sm rounded-full ${
-                  user.premiumStatus
+                  user.dbdata.premiumStatus
                     ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
                     : "bg-gray-200 text-gray-800 dark:bg-gray-800 dark:text-gray-300"
                 }`}
               >
-                Premium: {user.premiumStatus ? "Active" : "Inactive"}
+                Premium: {user.dbdata.premiumStatus ? "Active" : "Inactive"}
               </span>
             </div>
           </div>
@@ -46,11 +46,11 @@ function MyProfile() {
         {/* Additional Info */}
         <div className="mt-8 space-y-4">
           <div className="text-gray-700 dark:text-gray-300">
-            <span className="font-semibold">User ID:</span> {user.id}
+            {/* <span className="font-semibold">User ID:</span> {user.id} */}
           </div>
           <div className="text-gray-700 dark:text-gray-300">
             <span className="font-semibold">Joined:</span>{" "}
-            {new Date(user.joinDate).toLocaleDateString()}
+            {new Date(user.dbdata.joinDate).toLocaleDateString()}
           </div>
           {user.premiumTaken && (
             <div className="text-gray-700 dark:text-gray-300">

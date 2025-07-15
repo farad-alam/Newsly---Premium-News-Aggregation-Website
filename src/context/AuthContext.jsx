@@ -11,6 +11,8 @@ import {
 } from "firebase/auth";
 
 import auth from "../firebase/firebase.config";
+import { getUserByFirebaseID } from "@/apiHandler/userApiHandler";
+import Swal from "sweetalert2";
 // Google provider
 const googleProvider = new GoogleAuthProvider();
 
@@ -70,10 +72,27 @@ export const AuthProvider = ({ children }) => {
     return sendPasswordResetEmail(auth, email);
   };
 
+  const addDbDataToUser = (dbuser) => {
+    user.dbdata = dbuser;
+  };
+
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
+        const result = await getUserByFirebaseID(user.uid);
+        if (!result.success) {
+           Swal.fire({
+             icon: "error",
+             title: "geting error to fetch dbuser data",
+             text: result.error,
+           });
+           setUser(user)
+           setisLoading(false);
+        }
+        user.dbdata = result.data.data
         setUser(user);
+        console.log(user);
         setisLoading(false);
         // console.log(user);
       } else {
@@ -86,7 +105,6 @@ export const AuthProvider = ({ children }) => {
       unsubscribe();
     };
   }, []);
-
 
   const checkPremiumExpiry = (userData) => {
     if (userData.premiumTaken && Date.now() > userData.premiumTaken) {
@@ -122,8 +140,6 @@ export const AuthProvider = ({ children }) => {
     setUser(updatedUser);
     localStorage.setItem("currentUser", JSON.stringify(updatedUser));
   };
-
-
 
   // old methods --------->>>>>>>>>
   // useEffect(() => {
@@ -161,8 +177,6 @@ export const AuthProvider = ({ children }) => {
   //   }
   // };
 
-
-
   // const register = async (userData) => {
   //   // Simulate API call
   //   try {
@@ -193,7 +207,7 @@ export const AuthProvider = ({ children }) => {
   //   setUser(updatedUser);
   //   localStorage.setItem("currentUser", JSON.stringify(updatedUser));
   // };
-console.log(user);
+  // console.log(user);
   const value = {
     auth,
     isLoading,
@@ -204,6 +218,7 @@ console.log(user);
     signWithGoogle,
     updateUserProfile,
     resetPasswordEmail,
+    addDbDataToUser,
 
     // user,
     // login,
