@@ -194,12 +194,35 @@ const Navbar1 = ({
 
                   <div className="flex flex-col gap-3">
                     <ModeToggle></ModeToggle>
-                    <Button asChild variant="outline">
-                      <a href={auth.login.url}>{auth.login.title}</a>
-                    </Button>
-                    <Button asChild>
-                      <a href={auth.signup.url}>{auth.signup.title}</a>
-                    </Button>
+                    {user ? (
+                      <>
+                        <Avatar>
+                          <a href="/profile">
+                            <AvatarImage
+                              src={user?.photoURL || defaultAvater}
+                              alt={user?.displayName || "User Avatar"}
+                            />
+                          </a>
+                        </Avatar>
+                        <Button
+                          className="cursor-pointer"
+                          onClick={logout}
+                          asChild
+                          size="sm"
+                        >
+                          <p>{auth.logout.title}</p>
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button asChild variant="outline" size="sm">
+                          <a href={auth.login.url}>{auth.login.title}</a>
+                        </Button>
+                        <Button asChild size="sm">
+                          <a href={auth.signup.url}>{auth.signup.title}</a>
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
               </SheetContent>

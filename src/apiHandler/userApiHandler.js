@@ -1,0 +1,22 @@
+const root_url = import.meta.env.VITE_ROOT_URL;
+export const createUser = async (userData) => {
+  try {
+    const response = await fetch(`${root_url}/api/users`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to create user");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};

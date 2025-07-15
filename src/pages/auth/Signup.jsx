@@ -27,6 +27,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Swal from "sweetalert2";
+import { createUser } from "@/apiHandler/userApiHandler";
 // Password validation schema
 const registerSchema = yup.object({
   name: yup
@@ -53,9 +54,18 @@ const registerSchema = yup.object({
     .required("Please confirm your password"),
 });
 
+const defaultPhoto =
+  "https://static.vecteezy.com/system/resources/previews/024/183/525/non_2x/avatar-of-a-man-portrait-of-a-young-guy-illustration-of-male-character-in-modern-color-style-vector.jpg";
+
 const Signup = () => {
   const navigate = useNavigate();
-  const { register: registerUser, updateUserProfile, isLoading, signWithGoogle } = useAuth();
+  const {
+    register: registerUser,
+    updateUserProfile,
+    isLoading,
+    signWithGoogle,
+    user,
+  } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   // const [isLoading, setIsLoading] = useState(false);
@@ -85,69 +95,91 @@ const Signup = () => {
     },
   ];
 
- const onSubmit = async (data) => {
-   try {
-     // register with emil and pass
-     await registerUser(data.email, data.password);
+  const onSubmit = async (data) => {
+    try {
+      // register with emil and pass
+       const newUser =  await registerUser(data.email, data.password);
+      //  console.log("newUSER",newUser);
 
-     // if registerd then update with name and photo
-     try {
-       await updateUserProfile(data.name, data.photoURL);
-
-       Swal.fire({
-         icon: "success",
-         title: "Welcome to Newsly!",
-         text: "Your account has been created successfully.",
-         timer: 2000,
-         showConfirmButton: false,
-       });
-
-       navigate(from, { replace: true });
-     } catch (error) {
-       Swal.fire({
-         icon: "error",
-         title: "Registration Failed",
-         text:
-           error instanceof Error
-             ? error.message
-             : "An error occurred during Update Your Profile",
-       });
-     }
-   } catch (error) {
-     Swal.fire({
-       icon: "error",
-       title: "Registration Failed",
-       text:
-         error instanceof Error
-           ? error.message
-           : "An error occurred during registration",
-     });
-   }
- };
-
-  const handleGoogleSignup = async () => {
+      // if registerd then update with name and photo
       try {
-        await signWithGoogle();
+        await updateUserProfile(data.name, data.photoURL || defaultPhoto);
+        const userData = {
+          name: data.name,
+          email: data.email,
+          photo: data.photoURL || defaultPhoto,
+          role: "user",
+          premiumStatus: false,
+          premiumTaken: null,
+          joinDate: new Date(),
+          fitebaseUserID: newUser.user.uid,
+        };
+        const dbuser = await createUser(userData);
+        console.log("dbuser",dbuser);
+        if (!dbuser.success) {
+          Swal.fire({
+            icon: "error",
+            title: "Account creation failed on database",
+            text: dbuser.error,
+            timer: 2000,
+            showConfirmButton: false,
+          });
+        }
+
         Swal.fire({
           icon: "success",
-          title: "Welcome back!",
-          text: "You have successfully logged in with Google.",
+          title: "Welcome to Newsly!",
+          text: "Your account has been created successfully.",
           timer: 2000,
           showConfirmButton: false,
         });
-  
+
         navigate(from, { replace: true });
       } catch (error) {
         Swal.fire({
           icon: "error",
-          title: "Login with google Failed",
+          title: "Registration Failed",
           text:
             error instanceof Error
               ? error.message
-              : "An error occurred during login with google",
+              : "An error occurred during Update Your Profile",
         });
       }
-    };
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Registration Failed",
+        text:
+          error instanceof Error
+            ? error.message
+            : "An error occurred during registration",
+      });
+    }
+  };
+
+  const handleGoogleSignup = async () => {
+    try {
+      await signWithGoogle();
+      Swal.fire({
+        icon: "success",
+        title: "Welcome back!",
+        text: "You have successfully logged in with Google.",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+
+      navigate(from, { replace: true });
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Login with google Failed",
+        text:
+          error instanceof Error
+            ? error.message
+            : "An error occurred during login with google",
+      });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background flex items-center justify-center px-4 py-8">
