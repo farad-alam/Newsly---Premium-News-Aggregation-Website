@@ -20,6 +20,8 @@ export const createUser = async (userData) => {
     return { success: false, error: error.message };
   }
 };
+
+
 export const getUserByFirebaseID = async (firebaseID) => {
   try {
     const response = await fetch(`${root_url}/api/users/${firebaseID}`, );

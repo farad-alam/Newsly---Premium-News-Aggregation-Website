@@ -10,6 +10,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { createPublisher } from "@/apiHandler/publisherApiHandler";
+import Swal from "sweetalert2";
 
 const AddPublisher = () => {
   const [formData, setFormData] = useState({
@@ -60,20 +62,30 @@ const AddPublisher = () => {
   };
 
   const uploadToImgBB = async (file) => {
+    const imgbb_aikey = import.meta.env.VITE_IMGBB_API_KEY;
     const formData = new FormData();
     formData.append("image", file);
 
-    // Note: In a real application, you would use your actual ImgBB API key
-    // For demo purposes, we'll simulate the upload
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({
-          data: {
-            url: URL.createObjectURL(file), // Temporary URL for demo
-          },
-        });
-      }, 2000);
-    });
+    try {
+      const response = await fetch(
+        `https://api.imgbb.com/1/upload?key=${imgbb_aikey}`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
+        return result; // result.data.url contains the image URL
+      } else {
+        throw new Error("Image upload failed");
+      }
+    } catch (error) {
+      console.error("Upload Error:", error.message);
+      throw error;
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -99,14 +111,19 @@ const AddPublisher = () => {
 
       // Create publisher object
       const newPublisher = {
-        id: Date.now(),
         name: formData.name,
         logo: logoUrl,
-        createdAt: new Date().toISOString(),
       };
 
-      // In a real app, you would send this to your backend
-      console.log("New publisher:", newPublisher);
+      // create in database
+      const dbPublisher = await createPublisher(newPublisher);
+      if (!dbPublisher.success) {
+        Swal.fire({
+          icon: "error",
+          title: "Failed to create Publisher in DB",
+          text: dbPublisher.error
+        });
+      }
 
       // Reset form
       setFormData({ name: "", logo: null });

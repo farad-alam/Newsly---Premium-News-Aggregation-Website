@@ -95,7 +95,7 @@ const Navbar1 = ({
                 </NavigationMenuItem>
                 {user && menu.map((item) => renderMenuItem(item))}
                 {/* if user have primium subcription */}
-                {user?.premiumStatus && (
+                {user?.dbdata.premiumStatus && (
                   <>
                     <NavigationMenuItem>
                       <NavigationMenuLink
@@ -108,7 +108,7 @@ const Navbar1 = ({
                   </>
                 )}
                 {/* If user admin then diaply dasbord menu */}
-                {user?.role === "admin" ? (
+                {user?.dbdata.role === "admin" ? (
                   <>
                     <NavigationMenuItem>
                       <NavigationMenuLink
