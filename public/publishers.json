@@ -2,51 +2,51 @@
   {
     "id": 1,
     "name": "TechNews Daily",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/270404/pexels-photo-270404.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 2,
     "name": "Global Times",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/87009/earth-soil-creep-moon-87009.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 3,
     "name": "Sports Central",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/274506/pexels-photo-274506.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 4,
     "name": "Health & Wellness",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/40751/doctor-medical-medicine-health-40751.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 5,
     "name": "Business Insider",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/590041/pexels-photo-590041.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 6,
     "name": "Entertainment Weekly",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/1040160/pexels-photo-1040160.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 7,
     "name": "Science Today",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 8,
     "name": "Travel Explorer",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/1010657/pexels-photo-1010657.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 9,
     "name": "Food & Culture",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   },
   {
     "id": 10,
     "name": "Auto Review",
-    "logo": "/placeholder.svg?height=40&width=40"
+    "logo": "https://images.pexels.com/photos/100650/pexels-photo-100650.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
   }
 ]

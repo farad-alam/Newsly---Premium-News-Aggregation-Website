@@ -21,3 +21,19 @@ export const createPublisher = async (publisherData) => {
     return { success: false, error: error.message };
   }
 };
+
+export const getAllPublisher = async () => {
+  try {
+    const response = await fetch(`${root_url}/api/publishers`);
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to retrive all publisher");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};

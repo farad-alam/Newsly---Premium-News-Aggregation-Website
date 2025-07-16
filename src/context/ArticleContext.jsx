@@ -1,5 +1,7 @@
+import { getAllPublisher } from "@/apiHandler/publisherApiHandler";
 import React, { createContext, useContext, useState, useEffect } from "react";
 // import { articlesData } from "../data/articles.js";
+const root_url = import.meta.env.VITE_ROOT_URL;
 
 const ArticleContext = createContext();
 
@@ -13,6 +15,7 @@ export const useArticles = () => {
 
 export const ArticleProvider = ({ children }) => {
   const [articles, setArticles] = useState([]);
+  const [publishers, setPublishers] = useState([]);
 
   useEffect(() => {
     // Load articles from localStorage or use default data
@@ -23,6 +26,21 @@ export const ArticleProvider = ({ children }) => {
       setArticles(data.articles);
     }
     fetchArticles();
+  }, []);
+
+  // Load publisher form database
+  useEffect(() => {
+    async function fetchPublishers() {
+      const response = await getAllPublisher()
+      if (response.success) {
+        console.log(response.data.data);
+        setPublishers(response.data.data)
+      } else{
+        console.error(response.error)
+      }
+      
+    }
+    fetchPublishers();
   }, []);
 
   useEffect(() => {
@@ -65,6 +83,7 @@ export const ArticleProvider = ({ children }) => {
         getArticleById,
         getTrendingArticles,
         deleteArticle,
+        publishers,
       }}
     >
       {children}

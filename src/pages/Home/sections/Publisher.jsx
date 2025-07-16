@@ -1,16 +1,19 @@
 import { Card, CardContent } from "@/components/ui/card"
+import { useArticles } from "@/context/ArticleContext";
 
-const brands = [
-  { name: "Google", logo: "/logos/google.png" },
-  { name: "Facebook", logo: "/logos/facebook.png" },
-  { name: "Netflix", logo: "/logos/netflix.png" },
-  { name: "Amazon", logo: "/logos/amazon.png" },
-  { name: "Tesla", logo: "/logos/tesla.png" },
-  { name: "OpenAI", logo: "/logos/openai.png" },
-  { name: "YouTube", logo: "/logos/youtube.png" },
-]
+// const brands = [
+//   { name: "Google", logo: "/logos/google.png" },
+//   { name: "Facebook", logo: "/logos/facebook.png" },
+//   { name: "Netflix", logo: "/logos/netflix.png" },
+//   { name: "Amazon", logo: "/logos/amazon.png" },
+//   { name: "Tesla", logo: "/logos/tesla.png" },
+//   { name: "OpenAI", logo: "/logos/openai.png" },
+//   { name: "YouTube", logo: "/logos/youtube.png" },
+// ]
 
 export default function Publisher() {
+  const { publishers } = useArticles();
+  const brands = publishers;
   return (
     <>
       <div className="text-center my-20">
@@ -24,7 +27,7 @@ export default function Publisher() {
 
       <div className="overflow-hidden py-6">
         <div className="whitespace-nowrap animate-scroll flex gap-6">
-          {brands.concat(brands).map((brand, idx) => (
+          {brands.map((brand, idx) => (
             <Card
               key={idx}
               className="min-w-[260px] flex-shrink-0 bg-white dark:bg-zinc-900 shadow-md border"
