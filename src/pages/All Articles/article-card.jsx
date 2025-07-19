@@ -17,7 +17,7 @@ export default function ArticleCard({
 }) {
   const isPremium = article.isPremium;
   const canViewDetails = !isPremium || hasSubscription;
-
+console.log("article is in article CARD", article);
   return (
     <Card
       className={`h-full flex flex-col transition-all duration-200 hover:shadow-lg ${
@@ -52,7 +52,7 @@ export default function ArticleCard({
         </div>
 
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="font-medium">{article.publisher}</span>
+          <span className="font-medium">{article.publisher?.name}</span>
           <span>•</span>
           <span>{new Date(article.publishedDate).toLocaleDateString()}</span>
         </div>
@@ -79,7 +79,7 @@ export default function ArticleCard({
 
       <CardFooter className="pt-0">
         <Button
-          onClick={() => onDetailsClick(article.id)}
+          onClick={() => onDetailsClick(article._id)}
           disabled={!canViewDetails}
           className={`w-full ${
             isPremium ? "bg-amber-600 hover:bg-amber-700" : ""

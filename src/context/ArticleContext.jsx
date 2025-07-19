@@ -16,14 +16,17 @@ export const useArticles = () => {
 export const ArticleProvider = ({ children }) => {
   const [articles, setArticles] = useState([]);
   const [publishers, setPublishers] = useState([]);
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     // Load articles from localStorage or use default data
     async function fetchArticles() {
-      const response = await fetch("/articles-data.json");
+      setLoading(true)
+      const response = await fetch(`${root_url}/api/articles`);
       const data = await response.json();
-      console.log(data);
-      setArticles(data.articles);
+      console.log(data.data);
+      setArticles(data.data);
+      setLoading(false)
     }
     fetchArticles();
   }, []);
@@ -31,24 +34,27 @@ export const ArticleProvider = ({ children }) => {
   // Load publisher form database
   useEffect(() => {
     async function fetchPublishers() {
+      setLoading(true)
       const response = await getAllPublisher()
       if (response.success) {
         console.log(response.data.data);
         setPublishers(response.data.data)
+        setLoading(false)
       } else{
         console.error(response.error)
+        setLoading(false);
       }
       
     }
     fetchPublishers();
   }, []);
 
-  useEffect(() => {
-    // Save articles to localStorage whenever articles change
-    if (articles.length > 0) {
-      localStorage.setItem("articles", JSON.stringify(articles));
-    }
-  }, [articles]);
+  // useEffect(() => {
+  //   // Save articles to localStorage whenever articles change
+  //   if (articles.length > 0) {
+  //     localStorage.setItem("articles", JSON.stringify(articles));
+  //   }
+  // }, [articles]);
 
   const incrementViewCount = (articleId) => {
     setArticles((prevArticles) =>
@@ -84,6 +90,7 @@ export const ArticleProvider = ({ children }) => {
         getTrendingArticles,
         deleteArticle,
         publishers,
+        loading,
       }}
     >
       {children}

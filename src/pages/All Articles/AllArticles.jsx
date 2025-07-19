@@ -12,37 +12,37 @@ import { Search, Filter, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ArticleCard from "./article-card";
 import { useNavigate } from "react-router";
-
+import { useArticles } from "@/context/ArticleContext";
 
 export default function AllArticles({ hasSubscription = false }) {
   const [articles, setArticles] = useState([]);
+  const { articles: dbArticles, loading } = useArticles();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedPublisher, setSelectedPublisher] = useState("all");
   const [selectedTags, setSelectedTags] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const navigate = useNavigate()
+  // const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   // Fetch articles data
   useEffect(() => {
     const fetchArticles = async () => {
       try {
-        const response = await fetch("/articles-data.json");
-        const data = await response.json();
-        setArticles(data.articles);
-        setLoading(false);
+        setArticles(dbArticles);
       } catch (error) {
         console.error("Error fetching articles:", error);
-        setLoading(false);
       }
     };
 
     fetchArticles();
   }, []);
 
+  console.log("articles our side:". articles);
+
   // Get unique publishers and tags
   const publishers = useMemo(() => {
+    console.log("in use memo", articles);
     const uniquePublishers = [
-      ...new Set(articles.map((article) => article.publisher)),
+      ...new Set(articles.map((article) => article.publisher?.name)),
     ];
     return uniquePublishers.sort();
   }, [articles]);
@@ -59,7 +59,8 @@ export default function AllArticles({ hasSubscription = false }) {
         .toLowerCase()
         .includes(searchTerm.toLowerCase());
       const matchesPublisher =
-        selectedPublisher === "all" || article.publisher === selectedPublisher;
+        selectedPublisher === "all" ||
+        article.publisher.name === selectedPublisher;
       const matchesTags =
         selectedTags.length === 0 ||
         selectedTags.some((tag) => article.tags.includes(tag));
