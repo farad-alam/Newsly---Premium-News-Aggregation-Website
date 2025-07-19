@@ -1,3 +1,4 @@
+import { fetchArticleById } from "@/apiHandler/ArticleApiHandler";
 import { getAllPublisher } from "@/apiHandler/publisherApiHandler";
 import React, { createContext, useContext, useState, useEffect } from "react";
 // import { articlesData } from "../data/articles.js";
@@ -66,9 +67,14 @@ export const ArticleProvider = ({ children }) => {
     );
   };
 
-  const getArticleById = (id) => {
-    return articles.find((article) => article.id === parseInt(id));
-  };
+  // const getArticleById = async (id) => {
+  //   setLoading(true)
+  //   const response = await fetchArticleById(id)
+  //   if (response.success) {
+  //     return response.data.data
+  //   }
+  //   console.error("some error occured", response.error)
+  // };
 
   const getTrendingArticles = () => {
     return [...articles]
@@ -86,7 +92,6 @@ export const ArticleProvider = ({ children }) => {
       value={{
         articles,
         incrementViewCount,
-        getArticleById,
         getTrendingArticles,
         deleteArticle,
         publishers,

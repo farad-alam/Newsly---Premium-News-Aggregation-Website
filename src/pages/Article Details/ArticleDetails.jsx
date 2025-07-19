@@ -14,28 +14,34 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { useArticles } from "@/context/ArticleContext";
+import { fetchArticleById } from "@/apiHandler/ArticleApiHandler";
+
 
 const ArticleDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { getArticleById, incrementViewCount, getTrendingArticles } =
+  const { incrementViewCount, getTrendingArticles } =
     useArticles();
   const [article, setArticle] = useState(null);
   const [trendingArticles, setTrendingArticles] = useState([]);
   const [isBookmarked, setIsBookmarked] = useState(false);
+
   console.log("article id", id);
   useEffect(() => {
-    if (id) {
-      const foundArticle = getArticleById(id);
-      if (foundArticle) {
-        setArticle(foundArticle);
+    async function fetchSingleArticle(id) {
+      const foundArticle = await fetchArticleById(id);
+      if (foundArticle.success) {
+        setArticle(foundArticle.data.data);
         // Increment view count when article is loaded
         incrementViewCount(id);
         // Get trending articles
         setTrendingArticles(getTrendingArticles());
       }
     }
-  }, [id, getArticleById, incrementViewCount, getTrendingArticles]);
+    if (id) {
+      fetchSingleArticle(id)
+    }
+  }, [id, incrementViewCount, getTrendingArticles]);
 
   const handleShare = () => {
     if (navigator.share) {
@@ -170,7 +176,7 @@ const ArticleDetails = () => {
                 >
                   <div className="flex items-center">
                     <User className="w-4 h-4 mr-1" />
-                    {article.author}
+                    {article.author.name}
                   </div>
                   <div className="flex items-center">
                     <Calendar className="w-4 h-4 mr-1" />
@@ -185,7 +191,7 @@ const ArticleDetails = () => {
                   </div>
                   <div className="flex items-center">
                     <Clock className="w-4 h-4 mr-1" />
-                    {article.readTime}
+                    {article.readTime} min read
                   </div>
                   <div className="flex items-center">
                     <Eye className="w-4 h-4 mr-1" />
@@ -202,7 +208,7 @@ const ArticleDetails = () => {
                 >
                   <span className="text-sm text-gray-500">Published by</span>
                   <div className="text-lg font-semibold text-blue-600">
-                    {article.publisher}
+                    {article.publisher.name}
                   </div>
                 </motion.div>
 
@@ -226,8 +232,7 @@ const ArticleDetails = () => {
                   className="prose prose-lg max-w-none"
                 >
                   <div className=" leading-relaxed space-y-4">
-                    {article.longDescription
-                      .split("\n")
+                    {article?.longDescription?.split("\n")
                       .map((paragraph, index) => (
                         <p key={index} className="text-base leading-7">
                           {paragraph}
