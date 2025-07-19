@@ -57,14 +57,25 @@ export const ArticleProvider = ({ children }) => {
   //   }
   // }, [articles]);
 
-  const incrementViewCount = (articleId) => {
-    setArticles((prevArticles) =>
-      prevArticles.map((article) =>
-        article.id === parseInt(articleId)
-          ? { ...article, viewCount: (article.viewCount || 0) + 1 }
-          : article
-      )
-    );
+  const incrementViewCount = async (articleId) => {
+     try {
+    const response = await fetch(`${root_url}/api/articles/viewcount/${articleId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.data || "Failed to update view count");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
   };
 
   // const getArticleById = async (id) => {
