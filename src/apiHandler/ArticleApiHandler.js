@@ -1,0 +1,23 @@
+const root_url = import.meta.env.VITE_ROOT_URL;
+
+export const createArticle = async (articleData) => {
+  try {
+    const response = await fetch(`${root_url}/api/articles`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(articleData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.data || "Failed to create articles");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};

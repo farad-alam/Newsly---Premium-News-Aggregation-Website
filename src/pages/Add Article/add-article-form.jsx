@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useArticles } from "@/context/ArticleContext";
+import { useAuth } from "@/context/AuthContext";
+import { createArticle } from "@/apiHandler/ArticleApiHandler";
+import Swal from "sweetalert2";
 
 const customTagStyle = {
   control: (base) => ({
@@ -49,23 +53,68 @@ const customTagStyle = {
   }),
 };
 
-
+// const tagOptions = [
+//   { value: "technology", label: "Technology" },
+//   { value: "ai", label: "AI" },
+//   { value: "healthcare", label: "Healthcare" },
+//   { value: "innovation", label: "Innovation" },
+//   { value: "environment", label: "Environment" },
+//   { value: "sustainability", label: "Sustainability" },
+//   { value: "lifestyle", label: "Lifestyle" },
+//   { value: "finance", label: "Finance" },
+//   { value: "finance", label: "Finance" },
+//   { value: "lifestyle", label: "Lifestyle" },
+// ];
 
 const tagOptions = [
+  { value: "ai", label: "AI" },
+  { value: "healthcare", label: "Healthcare" },
   { value: "technology", label: "Technology" },
-  { value: "health", label: "Health" },
-  { value: "finance", label: "Finance" },
+  { value: "innovation", label: "Innovation" },
+  { value: "environment", label: "Environment" },
+  { value: "sustainability", label: "Sustainability" },
   { value: "lifestyle", label: "Lifestyle" },
+  { value: "remote-work", label: "Remote Work" },
+  { value: "business", label: "Business" },
+  { value: "culture", label: "Culture" },
+  { value: "cryptocurrency", label: "Cryptocurrency" },
+  { value: "finance", label: "Finance" },
+  { value: "investment", label: "Investment" },
+  { value: "blockchain", label: "Blockchain" },
+  { value: "mental-health", label: "Mental Health" },
+  { value: "wellness", label: "Wellness" },
+  { value: "psychology", label: "Psychology" },
+  { value: "electric-vehicles", label: "Electric Vehicles" },
+  { value: "transportation", label: "Transportation" },
+  { value: "quantum-computing", label: "Quantum Computing" },
+  { value: "science", label: "Science" },
+  { value: "exploration", label: "Exploration" },
+  { value: "space", label: "Space" },
+  { value: "nutrition", label: "Nutrition" },
+  { value: "plant-based", label: "Plant-Based" },
+  { value: "photography", label: "Photography" },
+  { value: "art", label: "Art" },
+  { value: "tutorial", label: "Tutorial" },
+  { value: "creative", label: "Creative" },
+  { value: "marketing", label: "Marketing" },
+  { value: "consumer", label: "Consumer" },
+  { value: "climate-change", label: "Climate Change" },
+  { value: "policy", label: "Policy" },
+  { value: "cooking", label: "Cooking" },
+  { value: "budget", label: "Budget" },
+  { value: "renewable-energy", label: "Renewable Energy" },
 ];
 
-const publishers = [
-  { id: 1, name: "TechCrunch" },
-  { id: 2, name: "Wired" },
-  { id: 3, name: "BBC" },
-];
+// const publishers = [
+//   { id: 1, name: "TechCrunch" },
+//   { id: 2, name: "Wired" },
+//   { id: 3, name: "BBC" },
+// ];
 
 const AddArticleForm = () => {
   const [uploading, setUploading] = useState(false);
+  const { publishers } = useArticles();
+  const { user } = useAuth();
   const {
     register,
     handleSubmit,
@@ -77,11 +126,13 @@ const AddArticleForm = () => {
   const onSubmit = async (data) => {
     setUploading(true);
 
+    console.log(data);
+
     // Upload image to imgbb
     const formData = new FormData();
     formData.append("image", data.image[0]);
 
-    const imgbbApiKey = "YOUR_IMGBB_API_KEY"; // replace with your key
+    const imgbbApiKey = import.meta.env.VITE_IMGBB_API_KEY;
 
     try {
       const res = await fetch(
@@ -100,11 +151,32 @@ const AddArticleForm = () => {
         publisher: data.publisher,
         tags: data.tags.map((tag) => tag.value),
         description: data.description,
+        author: user.dbdata._id,
       };
+      // title,
+      //   image,
+      //   publisher,
+      //   description,
+      //   tags,
+      //   author,
+      // console.log("Final Form Data:", finalData);
 
-      console.log("Final Form Data:", finalData);
+      const newArticle = await createArticle(finalData);
+      if (!newArticle.success) {
+        Swal.fire({
+          icon: "error",
+          title: "Failed to create Article in DB",
+          text: newArticle.error,
+        });
+      } else {
+        Swal.fire({
+          icon: "success",
+          title: "New Article created in bd successfully",
+          text: `Article with Title: "${newArticle.data.data.title}"  is created`,
+        });
+      }
+      console.log(newArticle);
 
-      // Here you would POST to your backend API
       reset();
     } catch (err) {
       console.error("Image upload failed:", err);
@@ -149,7 +221,7 @@ const AddArticleForm = () => {
         >
           <option value="">Select publisher</option>
           {publishers.map((pub) => (
-            <option key={pub.id} value={pub.name}>
+            <option key={pub._id} value={pub._id}>
               {pub.name}
             </option>
           ))}
@@ -173,7 +245,6 @@ const AddArticleForm = () => {
               className="react-select-container"
               classNamePrefix="react-select"
               styles={customTagStyle}
-
             />
           )}
         />
@@ -201,4 +272,3 @@ const AddArticleForm = () => {
 };
 
 export default AddArticleForm;
-

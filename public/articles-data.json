@@ -10,10 +10,10 @@
       "tags": ["AI", "Healthcare", "Technology", "Innovation"],
       "isPremium": true,
       "publishedDate": "2024-01-15",
-      "readTime": "8 min read",
-      "publisherId": 4,
+      "readTime": "8",
+      "publisherId": "6877a09ba73167d1345a205f",
       "viewCount": 676,
-      "authorId": 15,
+      "authorId": "6876c0faba46e5d96fd07411",
       "status": "approved"
     },
     {
@@ -26,10 +26,10 @@
       "tags": ["Environment", "Sustainability", "Lifestyle"],
       "isPremium": false,
       "publishedDate": "2024-01-12",
-      "readTime": "5 min read",
-      "publisherId": 10,
+      "readTime": "5",
+      "publisherId": "6877a09ba73167d1345a2065",
       "viewCount": 1810,
-      "authorId": 3,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "approved"
     },
     {
@@ -42,10 +42,10 @@
       "tags": ["Remote Work", "Business", "Technology", "Culture"],
       "isPremium": true,
       "publishedDate": "2024-01-10",
-      "readTime": "12 min read",
-      "publisherId": 1,
+      "readTime": "12",
+      "publisherId": "6877a09ba73167d1345a205c",
       "viewCount": 1676,
-      "authorId": 11,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "approved"
     },
     {
@@ -58,10 +58,10 @@
       "tags": ["Cryptocurrency", "Finance", "Investment", "Blockchain"],
       "isPremium": true,
       "publishedDate": "2024-01-08",
-      "readTime": "15 min read",
-      "publisherId": 2,
+      "readTime": "15",
+      "publisherId": "6877a09ba73167d1345a205d",
       "viewCount": 1048,
-      "authorId": 5,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "approved"
     },
     {
@@ -74,10 +74,10 @@
       "tags": ["Mental Health", "Technology", "Wellness", "Psychology"],
       "isPremium": false,
       "publishedDate": "2024-01-05",
-      "readTime": "7 min read",
-      "publisherId": 7,
+      "readTime": "7",
+      "publisherId": "6877a09ba73167d1345a2062",
       "viewCount": 795,
-      "authorId": 1,
+      "authorId": "6876bb1e7c01376205e67d5c",
       "status": "approved"
     },
     {
@@ -95,10 +95,10 @@
       ],
       "isPremium": false,
       "publishedDate": "2024-01-03",
-      "readTime": "9 min read",
-      "publisherId": 7,
+      "readTime": "9",
+      "publisherId": "6877a09ba73167d1345a2062",
       "viewCount": 1750,
-      "authorId": 14,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "approved"
     },
     {
@@ -111,10 +111,10 @@
       "tags": ["Quantum Computing", "Technology", "Science", "Innovation"],
       "isPremium": true,
       "publishedDate": "2024-01-01",
-      "readTime": "20 min read",
-      "publisherId": 7,
+      "readTime": "20",
+      "publisherId": "6877a09ba73167d1345a2062",
       "viewCount": 1443,
-      "authorId": 7,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "declined"
     },
     {
@@ -127,10 +127,10 @@
       "tags": ["Nutrition", "Health", "Plant-Based", "Lifestyle"],
       "isPremium": false,
       "publishedDate": "2023-12-28",
-      "readTime": "6 min read",
-      "publisherId": 6,
+      "readTime": "6",
+      "publisherId": "6877a09ba73167d1345a2061",
       "viewCount": 738,
-      "authorId": 7,
+      "authorId": "6876c0faba46e5d96fd07411",
       "status": "pending"
     },
     {
@@ -143,10 +143,10 @@
       "tags": ["Space", "Science", "Technology", "Exploration"],
       "isPremium": true,
       "publishedDate": "2023-12-25",
-      "readTime": "11 min read",
-      "publisherId": 3,
+      "readTime": "11",
+      "publisherId": "6877a09ba73167d1345a205e",
       "viewCount": 506,
-      "authorId": 3,
+      "authorId": "6876c0faba46e5d96fd07411",
       "status": "approved"
     },
     {
@@ -159,10 +159,10 @@
       "tags": ["Photography", "Art", "Tutorial", "Creative"],
       "isPremium": false,
       "publishedDate": "2023-12-22",
-      "readTime": "8 min read",
-      "publisherId": 6,
+      "readTime": "8",
+      "publisherId": "6877a09ba73167d1345a2061",
       "viewCount": 1644,
-      "authorId": 1,
+      "authorId": "6876bb1e7c01376205e67d5c",
       "status": "approved"
     },
     {
@@ -175,10 +175,10 @@
       "tags": ["Psychology", "Business", "Marketing", "Consumer"],
       "isPremium": true,
       "publishedDate": "2023-12-20",
-      "readTime": "14 min read",
-      "publisherId": 9,
+      "readTime": "14",
+      "publisherId": "6877a09ba73167d1345a2064",
       "viewCount": 1853,
-      "authorId": 5,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "approved"
     },
     {
@@ -191,10 +191,10 @@
       "tags": ["Climate Change", "Environment", "Science", "Policy"],
       "isPremium": false,
       "publishedDate": "2023-12-18",
-      "readTime": "13 min read",
-      "publisherId": 9,
+      "readTime": "13",
+      "publisherId": "6877a09ba73167d1345a2064",
       "viewCount": 1538,
-      "authorId": 5,
+      "authorId": "6876c51eba46e5d96fd0743d",
       "status": "pending"
     },
     {
@@ -207,10 +207,10 @@
       "tags": ["AI", "Creative", "Art", "Technology"],
       "isPremium": true,
       "publishedDate": "2023-12-15",
-      "readTime": "10 min read",
-      "publisherId": 9,
+      "readTime": "10",
+      "publisherId": "6877a09ba73167d1345a2064",
       "viewCount": 1342,
-      "authorId": 7,
+      "authorId": "6876bb1e7c01376205e67d5c",
       "status": "pending"
     },
     {
@@ -223,10 +223,10 @@
       "tags": ["Cooking", "Health", "Budget", "Nutrition"],
       "isPremium": false,
       "publishedDate": "2025-06-12",
-      "readTime": "7 min read",
-      "publisherId": 4,
+      "readTime": "7",
+      "publisherId": "6877a09ba73167d1345a205f",
       "viewCount": 1934,
-      "authorId": 2,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "declined"
     },
     {
@@ -239,12 +239,11 @@
       "tags": ["Renewable Energy", "Environment", "Technology", "Innovation"],
       "isPremium": true,
       "publishedDate": "2025-06-10",
-      "readTime": "16 min read",
-      "publisherId": 3,
+      "readTime": "16",
+      "publisherId": "6877a09ba73167d1345a205e",
       "viewCount": 1857,
-      "authorId": 2,
+      "authorId": "6876b7687c01376205e67d57",
       "status": "declined"
     }
-    
   ]
 }
