@@ -17,7 +17,7 @@ export default function ArticleCard({
 }) {
   const isPremium = article.isPremium;
   const canViewDetails = !isPremium || hasSubscription;
-console.log("article is in article CARD", article);
+// console.log("article is in article CARD", article);
   return (
     <Card
       className={`h-full flex flex-col transition-all duration-200 hover:shadow-lg ${

@@ -17,35 +17,38 @@ export const useArticles = () => {
 export const ArticleProvider = ({ children }) => {
   const [articles, setArticles] = useState([]);
   const [publishers, setPublishers] = useState([]);
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true);
+
+  async function fetchArticles(filters = {}) {
+    setLoading(true);
+    const queryParams = new URLSearchParams(filters).toString();
+    const response = await fetch(`${root_url}/api/articles?${queryParams}`);
+    const data = await response.json();
+    setLoading(false);
+    return data.data;
+  }
 
   useEffect(() => {
-    // Load articles from localStorage or use default data
-    async function fetchArticles() {
-      setLoading(true)
-      const response = await fetch(`${root_url}/api/articles`);
-      const data = await response.json();
-      console.log(data.data);
-      setArticles(data.data);
-      setLoading(false)
+    const effectArticles =  async () =>{
+      const data = await fetchArticles();
+      setArticles(data);
     }
-    fetchArticles();
+    effectArticles()
   }, []);
 
   // Load publisher form database
   useEffect(() => {
     async function fetchPublishers() {
-      setLoading(true)
-      const response = await getAllPublisher()
+      setLoading(true);
+      const response = await getAllPublisher();
       if (response.success) {
         console.log(response.data.data);
-        setPublishers(response.data.data)
-        setLoading(false)
-      } else{
-        console.error(response.error)
+        setPublishers(response.data.data);
+        setLoading(false);
+      } else {
+        console.error(response.error);
         setLoading(false);
       }
-      
     }
     fetchPublishers();
   }, []);
@@ -58,24 +61,27 @@ export const ArticleProvider = ({ children }) => {
   // }, [articles]);
 
   const incrementViewCount = async (articleId) => {
-     try {
-    const response = await fetch(`${root_url}/api/articles/viewcount/${articleId}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    try {
+      const response = await fetch(
+        `${root_url}/api/articles/viewcount/${articleId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.data || "Failed to update view count");
+      if (!response.ok) {
+        throw new Error(data.data || "Failed to update view count");
+      }
+
+      return { success: true, data };
+    } catch (error) {
+      return { success: false, error: error.message };
     }
-
-    return { success: true, data };
-  } catch (error) {
-    return { success: false, error: error.message };
-  }
   };
 
   // const getArticleById = async (id) => {
@@ -107,6 +113,7 @@ export const ArticleProvider = ({ children }) => {
         deleteArticle,
         publishers,
         loading,
+        fetchArticles,
       }}
     >
       {children}

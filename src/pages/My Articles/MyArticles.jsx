@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -43,28 +43,37 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useAuth } from "@/context/AuthContext";
+import { fetchArticleByUserId } from "@/apiHandler/ArticleApiHandler";
 
 const MyArticles = () => {
   const navigate = useNavigate();
   const { articles, deleteArticle } = useArticles();
-  // const { user } = useAuth();
-  const user  =  {
-    id: 3,
-    name: "Chris Miller",
-    email: "chris@example.com",
-    photo: "/placeholder.svg?height=100&width=100",
-    role: "user",
-    premiumStatus: false,
-    joinDate: "2023-07-22"
-  }
+  const { user } = useAuth();
+
   const [selectedDeclineReason, setSelectedDeclineReason] = useState("");
 
-  // Filter articles for current user (in real app, filter by user.id)
-  const userArticles = useMemo(() => {
-    // For demo purposes, showing all articles
-    return articles.filter(article => article.authorId === user.id);
-    // return articles;
-  }, [articles, user]);
+  const [userArticles, setUserArticles] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await fetchArticleByUserId(user.dbdata._id);
+        setUserArticles(response.data.data);
+      } catch (error) {
+        console.error("Error fetching articles:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (user?.dbdata?._id) {
+      fetchData();
+    }
+  }, [user.dbdata._id]);
+
 
   const getStatusBadge = (status) => {
     switch (status) {
@@ -118,8 +127,10 @@ const MyArticles = () => {
     return reasons[articleId] || "No specific reason provided by admin.";
   };
 
+  
   return (
     <div className="container mx-auto px-4 py-8">
+      
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -216,7 +227,7 @@ const MyArticles = () => {
           </TableHeader>
           <TableBody>
             {userArticles.map((article, index) => (
-              <TableRow key={article.id} className="hover:bg-neutral-400">
+              <TableRow key={article._id} className="hover:bg-neutral-400">
                 <TableCell className="font-medium">{index + 1}</TableCell>
 
                 <TableCell>
@@ -231,7 +242,7 @@ const MyArticles = () => {
                         {article.title}
                       </h3>
                       <p className="text-sm text-muted-foreground mt-1">
-                        {article.publisher} •{" "}
+                        {article.publisher.name} •{" "}
                         {new Date(article.publishedDate).toLocaleDateString()}
                       </p>
                     </div>
@@ -242,7 +253,7 @@ const MyArticles = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => handleDetailsClick(article.id)}
+                    onClick={() => handleDetailsClick(article._id)}
                     className="w-full"
                   >
                     <Eye className="w-4 h-4 mr-1" />
@@ -261,7 +272,7 @@ const MyArticles = () => {
                             size="sm"
                             onClick={() =>
                               handleDeclineReasonClick(
-                                getDeclineReason(article.id)
+                                getDeclineReason(article._id)
                               )
                             }
                             className="p-1 h-6 w-6"
@@ -278,7 +289,7 @@ const MyArticles = () => {
                             <DialogDescription className="text-base pt-4">
                               <strong>Reason for decline:</strong>
                               <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                                {getDeclineReason(article.id)}
+                                {getDeclineReason(article._id)}
                               </div>
                             </DialogDescription>
                           </DialogHeader>
@@ -303,7 +314,7 @@ const MyArticles = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => handleUpdateClick(article.id)}
+                    onClick={() => handleUpdateClick(article._id)}
                     className="w-full"
                   >
                     <Edit className="w-4 h-4 mr-1" />
@@ -334,7 +345,7 @@ const MyArticles = () => {
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <AlertDialogAction
-                          onClick={() => handleDeleteClick(article.id)}
+                          onClick={() => handleDeleteClick(article._id)}
                           className="bg-red-600 hover:bg-red-700"
                         >
                           Delete

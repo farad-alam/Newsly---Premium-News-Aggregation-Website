@@ -14,66 +14,89 @@ import ArticleCard from "./article-card";
 import { useNavigate } from "react-router";
 import { useArticles } from "@/context/ArticleContext";
 import { useAuth } from "@/context/AuthContext";
+import { tagOptions } from "../Add Article/add-article-form";
+import { getAllPublisher } from "@/apiHandler/publisherApiHandler";
+const root_url = import.meta.env.VITE_ROOT_URL;
 
 export default function AllArticles() {
-  const [articles, setArticles] = useState([]);
-  const { articles: dbArticles, loading } = useArticles();
+  const [filteredArticles, setFilteredArticles] = useState([]);
+  const { articles } = useArticles();
+    const [publishers, setPublishers] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedPublisher, setSelectedPublisher] = useState("all");
+  const [selectedPublisher, setSelectedPublisher] = useState("All");
   const [selectedTags, setSelectedTags] = useState([]);
-  const {user} = useAuth()
+  const { user } = useAuth();
   // const [loading, setLoading] = useState(true);
+
   const navigate = useNavigate();
   const hasSubscription = user.dbdata.premiumStatus;
+
+  async function fetchArticles(filters = {}) {
+    setLoading(true);
+    const queryParams = new URLSearchParams(filters).toString();
+    const response = await fetch(`${root_url}/api/articles?${queryParams}`);
+    const data = await response.json();
+    setLoading(false);
+    return data.data;
+  }
+
   // Fetch articles data
   useEffect(() => {
-    const fetchArticles = async () => {
+    const filters = {
+      publisher: selectedPublisher,
+      tag: selectedTags,
+      search: searchTerm,
+    };
+    console.log("Filter query", filters);
+    const fetchArticlesInEffect = async () => {
       try {
-        setArticles(dbArticles);
+        const articles = await fetchArticles(filters);
+        console.log("Articles from db", articles);
+        setFilteredArticles(articles);
+        setLoading(false);
       } catch (error) {
         console.error("Error fetching articles:", error);
+        setLoading(false);
       }
     };
 
-    fetchArticles();
+    fetchArticlesInEffect();
+  }, [searchTerm, selectedTags, selectedPublisher]);
+
+  console.log("filteredArticles :", filteredArticles);
+
+  useEffect(() => {
+    const fetchPublishers = async () => {
+      try {
+        const publisher = await getAllPublisher();
+        if (publisher.success) {
+          setPublishers(
+            publisher.data.data.sort((a, b) => a.name.localeCompare(b.name))
+          );
+        } else {
+          setPublishers([]);
+        }
+      } catch (error) {
+        console.error("Error fetching publishers:", error);
+        setPublishers([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPublishers();
+  }, []);
+  const allTags = useMemo(() => {
+    const tags = tagOptions.map((option) => option.label);
+    return [...new Set(tags)].sort();
   }, []);
 
-  console.log("articles our side:".articles);
 
-  // Get unique publishers and tags
-  const publishers = useMemo(() => {
-    console.log("in use memo", articles);
-    const uniquePublishers = [
-      ...new Set(articles.map((article) => article.publisher?.name)),
-    ];
-    return uniquePublishers.sort();
-  }, [articles]);
-
-  const allTags = useMemo(() => {
-    const tags = articles.flatMap((article) => article.tags);
-    return [...new Set(tags)].sort();
-  }, [articles]);
-
-  // Filter articles based on search and filters
-  const filteredArticles = useMemo(() => {
-    return articles.filter((article) => {
-      const matchesSearch = article.title
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
-      const matchesPublisher =
-        selectedPublisher === "all" ||
-        article.publisher.name === selectedPublisher;
-      const matchesTags =
-        selectedTags.length === 0 ||
-        selectedTags.some((tag) => article.tags.includes(tag));
-
-      return matchesSearch && matchesPublisher && matchesTags;
-    });
-  }, [articles, searchTerm, selectedPublisher, selectedTags]);
-
+console.log("selected tags", selectedTags);
   const handleTagSelect = (tag) => {
     if (!selectedTags.includes(tag)) {
-      setSelectedTags([...selectedTags, tag]);
+      setSelectedTags((prevTags)=> [...prevTags, tag]);
     }
   };
 
@@ -90,7 +113,7 @@ export default function AllArticles() {
 
   const clearAllFilters = () => {
     setSearchTerm("");
-    setSelectedPublisher("all");
+    setSelectedPublisher("All");
     setSelectedTags([]);
   };
 
@@ -138,11 +161,11 @@ export default function AllArticles() {
               <SelectTrigger>
                 <SelectValue placeholder="Filter by publisher" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Publishers</SelectItem>
+              <SelectContent defaultSelect={"All"}>
+                <SelectItem value="All">All Publishers</SelectItem>
                 {publishers.map((publisher) => (
-                  <SelectItem key={publisher} value={publisher}>
-                    {publisher}
+                  <SelectItem key={publisher} value={publisher._id}>
+                    {publisher.name}
                   </SelectItem>
                 ))}
               </SelectContent>

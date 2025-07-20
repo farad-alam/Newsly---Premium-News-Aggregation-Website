@@ -66,7 +66,7 @@ const customTagStyle = {
 //   { value: "lifestyle", label: "Lifestyle" },
 // ];
 
-const tagOptions = [
+export const tagOptions = [
   { value: "ai", label: "AI" },
   { value: "healthcare", label: "Healthcare" },
   { value: "technology", label: "Technology" },
