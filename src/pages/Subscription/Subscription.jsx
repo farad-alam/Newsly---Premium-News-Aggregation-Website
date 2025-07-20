@@ -143,7 +143,7 @@ const Subscription = () => {
               premium features
             </p>
 
-            {user?.premiumStatus && user?.premiumTaken && (
+            {user?.dbdata.premiumStatus && user?.dbdata.premiumTaken && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -152,7 +152,8 @@ const Subscription = () => {
               >
                 <Sparkles className="w-4 h-4" />
                 <span className="font-medium">
-                  Premium Active until {formatExpiryDate(user.premiumTaken)}
+                  Premium Active until{" "}
+                  {formatExpiryDate(user.dbdata.premiumTaken)}
                 </span>
               </motion.div>
             )}
@@ -321,7 +322,8 @@ const Subscription = () => {
                   onClick={handleSubscribe}
                   disabled={
                     isLoading ||
-                    (user?.premiumStatus && user?.premiumTaken > Date.now())
+                    (user?.dbdata.premiumStatus &&
+                      user?.dbdata.premiumTaken > Date.now())
                   }
                   className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold py-3"
                   size="lg"
@@ -331,7 +333,8 @@ const Subscription = () => {
                       <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
                       Processing...
                     </div>
-                  ) : user?.premiumStatus && user?.premiumTaken > Date.now() ? (
+                  ) : user?.dbdata.premiumStatus &&
+                    user?.dbdata.premiumTaken > Date.now() ? (
                     "Already Subscribed"
                   ) : (
                     <div className="flex items-center">

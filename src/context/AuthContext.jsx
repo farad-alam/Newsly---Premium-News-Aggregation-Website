@@ -11,7 +11,7 @@ import {
 } from "firebase/auth";
 
 import auth from "../firebase/firebase.config";
-import { getUserByFirebaseID } from "@/apiHandler/userApiHandler";
+import { getUserByFirebaseID, updatePremiumUserStatus } from "@/apiHandler/userApiHandler";
 import Swal from "sweetalert2";
 // Google provider
 const googleProvider = new GoogleAuthProvider();
@@ -128,17 +128,24 @@ export const AuthProvider = ({ children }) => {
         expiryTime = now + 10 * 24 * 60 * 60 * 1000; // 10 days
         break;
       default:
-        expiryTime = now + 5 * 24 * 60 * 60 * 1000; // Default 5 days
+        expiryTime = now + 1 * 60 * 1000; // Default 1 min
     }
 
     const updatedUser = {
-      ...user,
       premiumStatus: true,
       premiumTaken: expiryTime,
     };
-
-    setUser(updatedUser);
-    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
+    const updateUserPremium = updatePremiumUserStatus(updatedUser, user.dbdata._id)
+    if (updateUserPremium.success) {
+      setUser((prevUser)=>({
+        ...prevUser,
+        dbdata : updateUserPremium.data
+      }));
+    } else {
+      console.error("somethign error on updateing premium user")
+    }
+    // setUser(updatedUser);
+    
   };
 
   // old methods --------->>>>>>>>>
@@ -219,6 +226,7 @@ export const AuthProvider = ({ children }) => {
     updateUserProfile,
     resetPasswordEmail,
     addDbDataToUser,
+    updateUserPremium,
 
     // user,
     // login,

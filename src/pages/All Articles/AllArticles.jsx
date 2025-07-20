@@ -13,16 +13,18 @@ import { Button } from "@/components/ui/button";
 import ArticleCard from "./article-card";
 import { useNavigate } from "react-router";
 import { useArticles } from "@/context/ArticleContext";
+import { useAuth } from "@/context/AuthContext";
 
-export default function AllArticles({ hasSubscription = false }) {
+export default function AllArticles() {
   const [articles, setArticles] = useState([]);
   const { articles: dbArticles, loading } = useArticles();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedPublisher, setSelectedPublisher] = useState("all");
   const [selectedTags, setSelectedTags] = useState([]);
+  const {user} = useAuth()
   // const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-
+  const hasSubscription = user.dbdata.premiumStatus;
   // Fetch articles data
   useEffect(() => {
     const fetchArticles = async () => {
@@ -36,7 +38,7 @@ export default function AllArticles({ hasSubscription = false }) {
     fetchArticles();
   }, []);
 
-  console.log("articles our side:". articles);
+  console.log("articles our side:".articles);
 
   // Get unique publishers and tags
   const publishers = useMemo(() => {

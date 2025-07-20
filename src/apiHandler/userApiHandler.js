@@ -37,3 +37,25 @@ export const getUserByFirebaseID = async (firebaseID) => {
     return { success: false, error: error.message };
   }
 };
+
+export const updatePremiumUserStatus = async (userPrimiumData, userID) => {
+  try {
+    const response = await fetch(`${root_url}/api/users/premium/${userID}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userPrimiumData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to update premium user");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};

@@ -20,6 +20,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import Swal from "sweetalert2";
 
 const Payment = () => {
   const navigate = useNavigate();
@@ -83,7 +84,10 @@ const Payment = () => {
       updateUserPremium(plan);
 
       setIsProcessing(false);
-
+      Swal.fire({
+        icon: "success",
+        title : "Subcription purchsed successfully"
+      })
       // Navigate to success page or back to articles
       navigate("/", {
         state: {

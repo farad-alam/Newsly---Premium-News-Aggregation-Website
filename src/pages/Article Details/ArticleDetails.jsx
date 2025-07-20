@@ -278,7 +278,7 @@ const ArticleDetails = () => {
                           <div className="flex-1 min-w-0">
                             <button
                               onClick={() =>
-                                navigate(`/article/${trendingArticle.id}`)
+                                navigate(`/article/${trendingArticle._id}`)
                               }
                               className="text-sm font-medium hover:text-blue-600 transition-colors duration-200 line-clamp-2 text-left"
                             >
