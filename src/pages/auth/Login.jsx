@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/card";
 import Loading from "@/components/Loading";
 import Swal from "sweetalert2";
+import { defaultPhoto } from "./Signup";
 
 // Validation schema
 const loginSchema = yup.object({
@@ -33,7 +34,7 @@ const loginSchema = yup.object({
 
 const Login = () => {
   const navigate = useNavigate();
-   const { login, user, signWithGoogle, isLoading } = useAuth();
+  const { login, user, signWithGoogle, isLoading } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   // const [isLoading, setIsLoading] = useState(false);
   const location = useLocation();
@@ -76,7 +77,33 @@ const Login = () => {
 
   const handleGoogleLogin = async () => {
     try {
-      await signWithGoogle();
+      const signinUser = await signWithGoogle();
+      console.log("signinUser",signinUser);
+
+      const userData = {
+        name: signinUser.user.displayName,
+        email: signinUser.user.email,
+        photo: signinUser.user.photoURL || defaultPhoto,
+        role: "user",
+        premiumStatus: false,
+        premiumTaken: null,
+        joinDate: new Date(),
+        fitebaseUserID: signinUser.user.uid,
+      };
+
+      const dbuser = await createUser(userData);
+      console.log("dbuser", dbuser);
+
+      if (!dbuser.success) {
+        console.log("Showing SweetAlert");
+        Swal.fire({
+          icon: "error",
+          title: "Account creation failed on database",
+          text: dbuser.error,
+          timer: 2000,
+          showConfirmButton: false,
+        });
+      }
       Swal.fire({
         icon: "success",
         title: "Welcome back!",
@@ -96,10 +123,32 @@ const Login = () => {
             : "An error occurred during login with google",
       });
     }
+
+    // try {
+    //   await signWithGoogle();
+    //   Swal.fire({
+    //     icon: "success",
+    //     title: "Welcome back!",
+    //     text: "You have successfully logged in with Google.",
+    //     timer: 2000,
+    //     showConfirmButton: false,
+    //   });
+
+    //   navigate(from, { replace: true });
+    // } catch (error) {
+    //   Swal.fire({
+    //     icon: "error",
+    //     title: "Login with google Failed",
+    //     text:
+    //       error instanceof Error
+    //         ? error.message
+    //         : "An error occurred during login with google",
+    //   });
+    // }
   };
 
   if (isLoading) {
-    return <Loading/>
+    return <Loading />;
   }
 
   return (

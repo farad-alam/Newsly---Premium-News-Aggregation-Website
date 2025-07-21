@@ -54,7 +54,7 @@ const registerSchema = yup.object({
     .required("Please confirm your password"),
 });
 
-const defaultPhoto =
+export const defaultPhoto =
   "https://static.vecteezy.com/system/resources/previews/024/183/525/non_2x/avatar-of-a-man-portrait-of-a-young-guy-illustration-of-male-character-in-modern-color-style-vector.jpg";
 
 const Signup = () => {
@@ -163,7 +163,7 @@ const Signup = () => {
   const handleGoogleSignup = async () => {
     try {
       const signinUser = await signWithGoogle();
-      console.log("signinUse",signinUser);
+      // console.log("signinUse",signinUser);
 
       const userData = {
         name: signinUser.user.displayName,

@@ -111,7 +111,7 @@ export const tagOptions = [
 //   { id: 3, name: "BBC" },
 // ];
 
-const AddArticleForm = () => {
+const AddArticleForm = ({ checkNormalUser }) => {
   const [uploading, setUploading] = useState(false);
   const { publishers } = useArticles();
   const { user } = useAuth();
@@ -153,13 +153,6 @@ const AddArticleForm = () => {
         description: data.description,
         author: user.dbdata._id,
       };
-      // title,
-      //   image,
-      //   publisher,
-      //   description,
-      //   tags,
-      //   author,
-      // console.log("Final Form Data:", finalData);
 
       const newArticle = await createArticle(finalData);
       if (!newArticle.success) {
@@ -175,8 +168,8 @@ const AddArticleForm = () => {
           text: `Article with Title: "${newArticle.data.data.title}"  is created`,
         });
       }
-      console.log(newArticle);
-
+      // console.log(newArticle);
+      checkNormalUser();
       reset();
     } catch (err) {
       console.error("Image upload failed:", err);

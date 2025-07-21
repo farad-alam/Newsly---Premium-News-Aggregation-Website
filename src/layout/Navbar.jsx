@@ -36,10 +36,6 @@ const Navbar1 = ({
   },
   menu = [
     {
-      title: "All Articles",
-      url: "/articles",
-    },
-    {
       title: "Add Articles",
       url: "/add-article",
     },
@@ -92,10 +88,16 @@ const Navbar1 = ({
                   >
                     Home
                   </NavigationMenuLink>
+                  <NavigationMenuLink
+                    href="/articles"
+                    className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+                  >
+                    All Articles
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
                 {user && menu.map((item) => renderMenuItem(item))}
                 {/* if user have primium subcription */}
-                {user?.dbdata.premiumStatus && (
+                {user?.dbdata?.premiumStatus && (
                   <>
                     <NavigationMenuItem>
                       <NavigationMenuLink
@@ -108,7 +110,7 @@ const Navbar1 = ({
                   </>
                 )}
                 {/* If user admin then diaply dasbord menu */}
-                {user?.dbdata.role === "admin" ? (
+                {user?.dbdata?.role === "admin" ? (
                   <>
                     <NavigationMenuItem>
                       <NavigationMenuLink
