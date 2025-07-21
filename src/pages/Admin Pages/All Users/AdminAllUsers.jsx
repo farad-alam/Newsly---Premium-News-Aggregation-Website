@@ -18,33 +18,49 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { getAllUser, updateUser } from "@/apiHandler/userApiHandler";
+import Swal from "sweetalert2";
 
 const AdminAllUsers = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const response = await fetch("/users.json");
-        const data = await response.json();
-        setUsers(data);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching users:", error);
-        setLoading(false);
+
+  // Effect user fetching
+  const fetchUsers = async () => {
+    try {
+      const resData = await getAllUser();
+      // const resData = await response.json();
+      if (resData.success) {
+        setUsers(resData.data.data);
       }
-    };
+      setLoading(false);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+      setLoading(false);
+    }
+  };
+  useEffect(() => {
+    
 
     fetchUsers();
   }, []);
 
-  const handleMakeAdmin = (userId) => {
-    setUsers((prevUsers) =>
-      prevUsers.map((user) =>
-        user.id === userId ? { ...user, role: "admin" } : user
-      )
-    );
+  const handleMakeAdmin = async (userId) => {
+    const updatedData ={
+      role : "admin"
+    }
+    const updatedUser = await updateUser(updatedData, userId)
+    if (updatedUser.success) {
+      Swal.fire("Success", "User updated to admin successfully!", "success");
+      fetchUsers()
+    } else {
+      Swal.fire(
+        "Error",
+        updatedUser.error || "Failed to update user",
+        "error"
+      );
+    }
   };
 
   const stats = [
@@ -221,7 +237,7 @@ const AdminAllUsers = () => {
                       ) : (
                         <Button
                           size="sm"
-                          onClick={() => handleMakeAdmin(user.id)}
+                          onClick={() => handleMakeAdmin(user._id)}
                           className="bg-blue-600 hover:bg-blue-700"
                         >
                           <Shield className="w-4 h-4 mr-1" />

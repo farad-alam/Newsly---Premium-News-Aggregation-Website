@@ -60,6 +60,27 @@ export const updatePremiumUserStatus = async (userPrimiumData, userID) => {
   }
 };
 
+export const updateUser = async (userData, userID) => {
+  try {
+    const response = await fetch(`${root_url}/api/users/${userID}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to update user");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
 
 export const getAllUser = async () => {
   try {
