@@ -31,12 +31,9 @@ export function AppSidebar({
   ...props
 }) {
   return (
-    <Sidebar {...props}>
+    <Sidebar className={""} {...props}>
       <SidebarHeader>
-        <VersionSwitcher
-          versions={data.versions}
-          defaultVersion={data.versions[0]}
-        />
+        <h1 className="text-2xl font-semibold">Dahsboard</h1>
         <SearchForm />
       </SidebarHeader>
       <SidebarContent>

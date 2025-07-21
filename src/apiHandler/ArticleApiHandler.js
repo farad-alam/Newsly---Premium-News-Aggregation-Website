@@ -38,6 +38,22 @@ export const fetchArticleById = async (articleID) => {
   }
 };
 
+export const getAllArticles = async () => {
+  try {
+    const response = await fetch(`${root_url}/api/articles/all`);
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.data || "Failed to get all articles");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
 
 export const fetchArticleByUserId = async (userID) => {
   try {

@@ -16,45 +16,60 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useArticles } from "@/context/ArticleContext";
+import { getAllPublisher } from "@/apiHandler/publisherApiHandler";
+import { getAllUser } from "@/apiHandler/userApiHandler";
+import { getAllArticles } from "@/apiHandler/ArticleApiHandler";
 
 const Dashboard = () => {
   const [articles, setArticles] = useState([]);
+  // const { articles } = useArticles();
   const [users, setUsers] = useState([]);
   const [publishers, setPublishers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchAllData = async () => {
       try {
-        const [articlesRes, usersRes, publishersRes] = await Promise.all([
-          fetch("/articles-data.json"),
-          fetch("/users.json"),
-          fetch("/publishers.json"),
+        const [publisherRes, userRes, allArticlesRes] = await Promise.all([
+          getAllPublisher(),
+          getAllUser(),
+          getAllArticles(),
         ]);
 
-        const articlesData = await articlesRes.json();
-        const usersData = await usersRes.json();
-        const publishersData = await publishersRes.json();
+        if (publisherRes.success) {
+          setPublishers(publisherRes.data.data);
+        } else {
+          console.error("Publisher fetch error:", publisherRes.error);
+        }
 
-        setArticles(articlesData.articles);
-        setUsers(usersData);
-        setPublishers(publishersData);
-        setLoading(false);
+        if (userRes.success) {
+          setUsers(userRes.data.data);
+        } else {
+          console.error("User fetch error:", userRes.error);
+        }
+
+        if (allArticlesRes.success) {
+          setArticles(allArticlesRes.data.data);
+        } else {
+          console.error("User fetch error:", allArticlesRes.error);
+        }
       } catch (error) {
         console.error("Error fetching data:", error);
+      } finally {
         setLoading(false);
       }
     };
 
-    fetchData();
+    fetchAllData();
   }, []);
 
   // Calculate publisher distribution for pie chart
   const getPublisherData = () => {
     const publisherCounts = {};
     articles.forEach((article) => {
-      publisherCounts[article.publisher] =
-        (publisherCounts[article.publisher] || 0) + 1;
+      publisherCounts[article.publisher.name] =
+        (publisherCounts[article.publisher.name] || 0) + 1;
     });
 
     const total = articles.length;
