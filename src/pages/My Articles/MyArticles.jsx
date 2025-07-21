@@ -44,11 +44,12 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useAuth } from "@/context/AuthContext";
-import { fetchArticleByUserId } from "@/apiHandler/ArticleApiHandler";
+import { deleteArticleById, fetchArticleByUserId } from "@/apiHandler/ArticleApiHandler";
+import Swal from "sweetalert2";
 
 const MyArticles = () => {
   const navigate = useNavigate();
-  const { articles, deleteArticle } = useArticles();
+  const { articles, } = useArticles();
   const { user } = useAuth();
 
   const [selectedDeclineReason, setSelectedDeclineReason] = useState("");
@@ -56,18 +57,20 @@ const MyArticles = () => {
   const [userArticles, setUserArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // fetching funtion for useeffect
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      const response = await fetchArticleByUserId(user.dbdata._id);
+      setUserArticles(response.data.data);
+    } catch (error) {
+      console.error("Error fetching articles:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const response = await fetchArticleByUserId(user.dbdata._id);
-        setUserArticles(response.data.data);
-      } catch (error) {
-        console.error("Error fetching articles:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
 
     if (user?.dbdata?._id) {
       fetchData();
@@ -111,8 +114,20 @@ const MyArticles = () => {
     navigate(`/article/edit/${articleId}`);
   };
 
-  const handleDeleteClick = (articleId) => {
-    deleteArticle(articleId);
+  const handleDeleteClick = async (articleId) => {
+    try {
+      const result = await deleteArticleById(articleId);
+      if (result.success) {
+        Swal.fire("Success", "Article deleted successfully!", "success");
+        fetchData()
+      } else {
+        Swal.fire("Error", result.error || "Failed to delete article", "error");
+      }
+    } catch (error) {
+      console.error(error);
+      Swal.fire("Error", "Unexpected error occurred", "error");
+    }
+    
   };
 
   const handleDeclineReasonClick = (reason) => {

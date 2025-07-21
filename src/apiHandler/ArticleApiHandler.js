@@ -68,7 +68,29 @@ export const updateArticle = async (articleID, finalData) => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.data || "Failed to create articles");
+      throw new Error(data.data || "Failed to Update articles");
+    }
+
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
+export const deleteArticleById = async (articleID) => {
+  try {
+    const response = await fetch(`${root_url}/api/articles/${articleID}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    if (!response.ok) {
+      throw new Error(data.data || "Failed to Delete articles");
     }
 
     return { success: true, data };
