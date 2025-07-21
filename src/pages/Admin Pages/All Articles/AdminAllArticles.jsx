@@ -48,6 +48,9 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useNavigate } from "react-router-dom";
+import { deleteArticleById, getAllArticles, updateArticle } from "@/apiHandler/ArticleApiHandler";
+import { getAllUser } from "@/apiHandler/userApiHandler";
+import Swal from "sweetalert2";
 
 const AdminAllArticles = () => {
   const navigate = useNavigate();
@@ -57,74 +60,88 @@ const AdminAllArticles = () => {
   const [declineReason, setDeclineReason] = useState("");
   const [selectedArticle, setSelectedArticle] = useState(null);
 
+  // initilize effect fetch data
+  const fetchData = async () => {
+    try {
+      const [articlesRes, usersRes] = await Promise.all([
+        getAllArticles(),
+        getAllUser(),
+      ]);
+
+      const articlesData = articlesRes.data.data;
+      const usersData = usersRes.data.data;
+
+      setArticles(articlesData);
+      setUsers(usersData);
+      setLoading(false);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [articlesRes, usersRes] = await Promise.all([
-          fetch("/articles-data.json"),
-          fetch("/users.json"),
-        ]);
-
-        const articlesData = await articlesRes.json();
-        const usersData = await usersRes.json();
-
-        // Map author details to articles
-        const articlesWithAuthors = articlesData.articles.map((article) => {
-          const author = usersData.find((user) => user.id === article.authorId);
-          return {
-            ...article,
-            authorName: author?.name || "Unknown",
-            authorEmail: author?.email || "Unknown",
-            authorPhoto: author?.photo || "/placeholder.svg?height=40&width=40",
-          };
-        });
-
-        setArticles(articlesWithAuthors);
-        setUsers(usersData);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        setLoading(false);
-      }
-    };
-
     fetchData();
   }, []);
 
-  const handleApprove = (articleId) => {
-    setArticles((prevArticles) =>
-      prevArticles.map((article) =>
-        article.id === articleId ? { ...article, status: "approved" } : article
-      )
-    );
+  const handleApprove = async (articleId) => {
+    const finalData = {
+      status: "approved",
+    };
+    const result = await updateArticle(articleId, finalData);
+    if (result.success) {
+      Swal.fire("Success", "Article approve successfull!", "success");
+      fetchData();
+    } else {
+      Swal.fire("Error", result.error || "Failed to update article", "error");
+    }
   };
 
-  const handleDecline = (articleId) => {
-    setArticles((prevArticles) =>
-      prevArticles.map((article) =>
-        article.id === articleId
-          ? { ...article, status: "declined", declineReason }
-          : article
-      )
-    );
+  const handleDecline = async(articleId) => {
+    const finalData = {
+      status: "rejected",
+      declineReson: declineReason
+    };
+    const result = await updateArticle(articleId, finalData);
+    if (result.success) {
+      Swal.fire("Info", "Article Rejection submited!", "info");
+      fetchData();
+    } else {
+      Swal.fire("Error", result.error || "Failed to reject article", "error");
+    }
     setDeclineReason("");
     setSelectedArticle(null);
   };
 
-  const handleMakePremium = (articleId) => {
-    setArticles((prevArticles) =>
-      prevArticles.map((article) =>
-        article.id === articleId
-          ? { ...article, isPremium: !article.isPremium }
-          : article
-      )
-    );
+  const handleMakePremium = async(articleId) => {
+    const finalData = {
+      isPremium: true,
+    };
+    const result = await updateArticle(articleId, finalData);
+    if (result.success) {
+      Swal.fire("Success", "Article Convert to Premium!", "success");
+      fetchData();
+    } else {
+      Swal.fire(
+        "Error",
+        result.error || "Failed to Convert Premium article",
+        "error"
+      );
+    }
   };
 
-  const handleDelete = (articleId) => {
-    setArticles((prevArticles) =>
-      prevArticles.filter((article) => article.id !== articleId)
-    );
+  const handleDelete = async(articleId) => {
+    const result = await deleteArticleById(articleId);
+    if (result.success) {
+      Swal.fire("Success", "Article deleted successfull", "success");
+      fetchData();
+    } else {
+      Swal.fire(
+        "Error",
+        result.error || "Failed to delete article",
+        "error"
+      );
+    }
   };
 
   const handleDetailsClick = (articleId) => {
@@ -140,7 +157,7 @@ const AdminAllArticles = () => {
             Approved
           </Badge>
         );
-      case "declined":
+      case "rejected":
         return (
           <Badge className="bg-red-100 text-red-800">
             <XCircle className="w-3 h-3 mr-1" />
@@ -262,8 +279,8 @@ const AdminAllArticles = () => {
                 <TableHeader>
                   <TableRow>
                     <TableHead className="w-16">S.No</TableHead>
-                    <TableHead className="min-w-[300px]">Article</TableHead>
-                    <TableHead className="min-w-[200px]">Author</TableHead>
+                    <TableHead className="min-w-[200px]">Article</TableHead>
+                    <TableHead className="min-w-[150px]">Author</TableHead>
                     <TableHead>Publisher</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Premium</TableHead>
@@ -272,7 +289,7 @@ const AdminAllArticles = () => {
                 </TableHeader>
                 <TableBody>
                   {articles.map((article, index) => (
-                    <TableRow key={article.id}>
+                    <TableRow key={article._id}>
                       <TableCell className="font-medium">{index + 1}</TableCell>
 
                       <TableCell>
@@ -295,7 +312,7 @@ const AdminAllArticles = () => {
                               variant="link"
                               size="sm"
                               className="p-0 h-auto text-blue-600"
-                              onClick={() => handleDetailsClick(article.id)}
+                              onClick={() => handleDetailsClick(article._id)}
                             >
                               <Eye className="w-4 h-4 mr-1" />
                               View Details
@@ -307,23 +324,27 @@ const AdminAllArticles = () => {
                       <TableCell>
                         <div className="flex items-center space-x-3">
                           <img
-                            src={article.authorPhoto}
-                            alt={article.authorName}
+                            // src={article.authorPhoto}
+                            // alt={article.authorName}
+                            src={article.author?.photo}
+                            alt={article.author?.name}
                             className="w-10 h-10 rounded-full object-cover"
                           />
                           <div>
                             <div className="font-medium">
-                              {article.authorName}
+                              {article.author?.name}
                             </div>
                             <div className="text-sm text-muted-foreground">
-                              {article.authorEmail}
+                              {article.author?.email}
                             </div>
                           </div>
                         </div>
                       </TableCell>
 
                       <TableCell>
-                        <Badge variant="outline">{article.publisher}</Badge>
+                        <Badge variant="outline">
+                          {article.publisher.name}
+                        </Badge>
                       </TableCell>
 
                       <TableCell>{getStatusBadge(article.status)}</TableCell>
@@ -332,7 +353,7 @@ const AdminAllArticles = () => {
                         <Button
                           variant={article.isPremium ? "default" : "outline"}
                           size="sm"
-                          onClick={() => handleMakePremium(article.id)}
+                          onClick={() => handleMakePremium(article._id)}
                           className={
                             article.isPremium
                               ? "bg-amber-600 hover:bg-amber-700"
@@ -356,7 +377,7 @@ const AdminAllArticles = () => {
                             <>
                               <Button
                                 size="sm"
-                                onClick={() => handleApprove(article.id)}
+                                onClick={() => handleApprove(article._id)}
                                 className="bg-green-600 hover:bg-green-700"
                               >
                                 <CheckCircle className="w-4 h-4 mr-1" />
@@ -404,7 +425,7 @@ const AdminAllArticles = () => {
                                     </Button>
                                     <Button
                                       variant="destructive"
-                                      onClick={() => handleDecline(article.id)}
+                                      onClick={() => handleDecline(article._id)}
                                       disabled={!declineReason.trim()}
                                     >
                                       Decline Article
@@ -439,7 +460,7 @@ const AdminAllArticles = () => {
                               <AlertDialogFooter>
                                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                                 <AlertDialogAction
-                                  onClick={() => handleDelete(article.id)}
+                                  onClick={() => handleDelete(article._id)}
                                   className="bg-red-600 hover:bg-red-700"
                                 >
                                   Delete
