@@ -108,7 +108,7 @@ const MyArticles = () => {
   const handleUpdateClick = (articleId) => {
     // Navigate to update page (you can implement this)
     console.log(`Update article ${articleId}`);
-    // navigate(`/articles/edit/${articleId}`);
+    navigate(`/article/edit/${articleId}`);
   };
 
   const handleDeleteClick = (articleId) => {
@@ -309,7 +309,7 @@ const MyArticles = () => {
                     <Badge variant="outline">No</Badge>
                   )}
                 </TableCell>
-
+                  {/* edit article */}
                 <TableCell>
                   <Button
                     variant="outline"

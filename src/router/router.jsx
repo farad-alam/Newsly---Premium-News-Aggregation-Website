@@ -18,6 +18,7 @@ import AddPublisher from "@/pages/Admin Pages/Add Publisher/AddPublisher";
 import AdminRoute from "./AdminRoute";
 import PrivateRoute from "./PrivateRoute";
 import Signup from "@/pages/auth/Signup";
+import EditArticles from "@/pages/Edit Aricle/EditArticles";
 
 const router = createBrowserRouter([
   {
@@ -49,6 +50,14 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <ArticleDetails />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/article/edit/:articleID",
+        element: (
+          <PrivateRoute>
+            <EditArticles />
           </PrivateRoute>
         ),
       },
