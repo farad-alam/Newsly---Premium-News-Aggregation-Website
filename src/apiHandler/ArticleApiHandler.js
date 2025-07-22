@@ -103,7 +103,7 @@ export const deleteArticleById = async (articleID) => {
     });
 
     const data = await response.json();
-    console.log(data);
+    // console.log(data);
 
     if (!response.ok) {
       throw new Error(data.data || "Failed to Delete articles");

@@ -118,7 +118,7 @@ const Signup = () => {
         };
 
         const dbuser = await createUser(userData);
-        console.log("dbuser",dbuser);
+        // console.log("dbuser",dbuser);
 
         if (!dbuser.success) {
           Swal.fire({
@@ -178,7 +178,7 @@ const Signup = () => {
       };
 
       const dbuser = await createUser(userData);
-      console.log("dbuser", dbuser);
+      // console.log("dbuser", dbuser);
 
       if (!dbuser.success) {
          console.log("Showing SweetAlert");

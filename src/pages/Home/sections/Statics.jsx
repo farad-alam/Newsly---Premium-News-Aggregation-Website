@@ -13,7 +13,7 @@ export default function Statics() {
 
   const statsRef = useRef(null);
   const isInView = useInView(statsRef, { once: true });
-  console.log(isInView);
+  // console.log(isInView);
 
   useEffect(() => {
     const fetchUsers = async () => {

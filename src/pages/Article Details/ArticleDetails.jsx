@@ -26,7 +26,7 @@ const ArticleDetails = () => {
   const [trendingArticles, setTrendingArticles] = useState([]);
   const [isBookmarked, setIsBookmarked] = useState(false);
 
-  console.log("article id", id);
+  // console.log("article id", id);
   useEffect(() => {
     async function fetchSingleArticle(id) {
       const foundArticle = await fetchArticleById(id);

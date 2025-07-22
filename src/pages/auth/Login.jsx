@@ -79,7 +79,7 @@ const Login = () => {
   const handleGoogleLogin = async () => {
     try {
       const signinUser = await signWithGoogle();
-      console.log("signinUser", signinUser);
+      // console.log("signinUser", signinUser);
 
       const userData = {
         name: signinUser.user.displayName,
@@ -93,7 +93,7 @@ const Login = () => {
       };
 
       const dbuser = await createUser(userData);
-      console.log("dbuser", dbuser);
+      // console.log("dbuser", dbuser);
 
       if (!dbuser.success) {
         console.log("Showing SweetAlert");

@@ -126,7 +126,7 @@ const AddArticleForm = ({ checkNormalUser }) => {
   const onSubmit = async (data) => {
     setUploading(true);
 
-    console.log(data);
+    // console.log(data);
 
     // Upload image to imgbb
     const formData = new FormData();

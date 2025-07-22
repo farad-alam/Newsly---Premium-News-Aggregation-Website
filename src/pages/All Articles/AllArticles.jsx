@@ -64,7 +64,7 @@ export default function AllArticles() {
     fetchArticlesInEffect();
   }, [searchTerm, selectedTags, selectedPublisher]);
 
-  console.log("filteredArticles :", filteredArticles);
+  // console.log("filteredArticles :", filteredArticles);
 
   useEffect(() => {
     const fetchPublishers = async () => {
@@ -106,7 +106,7 @@ export default function AllArticles() {
 
   const handleDetailsClick = (articleId) => {
     // Navigate to article details page
-    console.log(`Navigate to article details: ${articleId}`);
+    // console.log(`Navigate to article details: ${articleId}`);
     // You can implement navigation logic here
     navigate(`/article/${articleId}`);
   };

@@ -10,4 +10,5 @@ function FooterSec() {
   );
 }
 
+
 export default FooterSec

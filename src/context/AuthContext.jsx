@@ -92,7 +92,7 @@ export const AuthProvider = ({ children }) => {
         }
         user.dbdata = result.data.data
         setUser(user);
-        console.log(user);
+        // console.log(user);
         setisLoading(false);
         // console.log(user);
       } else {

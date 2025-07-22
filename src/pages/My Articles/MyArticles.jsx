@@ -110,7 +110,7 @@ const MyArticles = () => {
 
   const handleUpdateClick = (articleId) => {
     // Navigate to update page (you can implement this)
-    console.log(`Update article ${articleId}`);
+    // console.log(`Update article ${articleId}`);
     navigate(`/article/edit/${articleId}`);
   };
 

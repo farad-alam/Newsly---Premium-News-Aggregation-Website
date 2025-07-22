@@ -50,7 +50,7 @@ export default function PremiumArticles() {
 
   const handleDetailsClick = (articleId) => {
     // Navigate to article details page
-    console.log(`Navigate to article details: ${articleId}`);
+    // console.log(`Navigate to article details: ${articleId}`);
     // You can implement navigation logic here
     navigate(`/article/${articleId}`);
   };
