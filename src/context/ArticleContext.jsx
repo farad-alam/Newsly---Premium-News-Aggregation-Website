@@ -42,7 +42,7 @@ export const ArticleProvider = ({ children }) => {
       setLoading(true);
       const response = await getAllPublisher();
       if (response.success) {
-        console.log(response.data.data);
+        // console.log(response.data.data);
         setPublishers(response.data.data);
         setLoading(false);
       } else {

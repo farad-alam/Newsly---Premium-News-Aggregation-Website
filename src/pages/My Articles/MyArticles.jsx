@@ -136,16 +136,18 @@ const MyArticles = () => {
 
   // Mock decline reasons for demo
   const getDeclineReason = (articleId) => {
-    const reasons = {
-      7: "Content does not meet our quality standards. Please review our editorial guidelines and ensure proper fact-checking.",
-    };
-    return reasons[articleId] || "No specific reason provided by admin.";
+    const declinedArticle = userArticles.find((article)=>article._id === articleId)
+    // const reasons = {
+    //   7: "Content does not meet our quality standards. Please review our editorial guidelines and ensure proper fact-checking.",
+    // };
+    return (
+      declinedArticle?.declineReson || "No specific reason provided by admin."
+    );
   };
 
   
   return (
     <div className="container mx-auto px-4 py-8">
-      
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -242,7 +244,7 @@ const MyArticles = () => {
           </TableHeader>
           <TableBody>
             {userArticles.map((article, index) => (
-              <TableRow key={article._id} className="hover:bg-neutral-400">
+              <TableRow key={article._id} className="hover:bg-neutral-700">
                 <TableCell className="font-medium">{index + 1}</TableCell>
 
                 <TableCell>
@@ -303,7 +305,7 @@ const MyArticles = () => {
                             </DialogTitle>
                             <DialogDescription className="text-base pt-4">
                               <strong>Reason for decline:</strong>
-                              <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
+                              <div className="mt-2 p-3 bg-neutral-800 border border-neutral-200 rounded-lg">
                                 {getDeclineReason(article._id)}
                               </div>
                             </DialogDescription>
@@ -324,7 +326,7 @@ const MyArticles = () => {
                     <Badge variant="outline">No</Badge>
                   )}
                 </TableCell>
-                  {/* edit article */}
+                {/* edit article */}
                 <TableCell>
                   <Button
                     variant="outline"

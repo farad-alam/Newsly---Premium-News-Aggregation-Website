@@ -12,23 +12,27 @@ import { Search, Filter, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router";
 import ArticleCard from "../All Articles/article-card";
+import { getAllArticles } from "@/apiHandler/ArticleApiHandler";
+import { useAuth } from "@/context/AuthContext";
 
 
-export default function PremiumArticles({ hasSubscription = false }) {
+export default function PremiumArticles() {
   const [articles, setArticles] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedPublisher, setSelectedPublisher] = useState("all");
   const [selectedTags, setSelectedTags] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate()
+  const {user} =useAuth()
+  const hasSubscription = user.dbdata.isPremium
 
   // Fetch articles data
   useEffect(() => {
     const fetchArticles = async () => {
       try {
-        const response = await fetch("/articles-data.json");
-        const data = await response.json();
-        const premium = data.articles.filter(
+        const response = await getAllArticles()
+        const data = response.data.data
+        const premium = data.filter(
           (article) => article.isPremium === true
         );
         setArticles(premium);
@@ -77,7 +81,7 @@ export default function PremiumArticles({ hasSubscription = false }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {articles.map((article) => (
             <ArticleCard
-              key={article.id}
+              key={article._id}
               article={article}
               hasSubscription={hasSubscription}
               onDetailsClick={handleDetailsClick}

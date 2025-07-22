@@ -35,7 +35,7 @@ function Home() {
     };
   return (
     <>
-      <NewsBentoGrid></NewsBentoGrid>
+      {/* <NewsBentoGrid></NewsBentoGrid> */}
       <TrendingArticles></TrendingArticles>
       <Publisher></Publisher>
       <FactCheckSection></FactCheckSection>

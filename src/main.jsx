@@ -9,16 +9,24 @@ import Root from "./layout/Root.jsx";
 import { ArticleProvider } from "./context/ArticleContext";
 import { AuthProvider } from "./context/AuthContext";
  import { ToastContainer} from "react-toastify";
+ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+
+ const queryClient = new QueryClient();
+ 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <AuthProvider>
-      <ArticleProvider>
-        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-          <ToastContainer/>
-          <RouterProvider router={router}>{/* <Root></Root> */}</RouterProvider>
-        </ThemeProvider>
-      </ArticleProvider>
-    </AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <ArticleProvider>
+          <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+            <ToastContainer />
+            <RouterProvider router={router}>
+              {/* <Root></Root> */}
+            </RouterProvider>
+          </ThemeProvider>
+        </ArticleProvider>
+      </AuthProvider>
+    </QueryClientProvider>
   </StrictMode>
 );

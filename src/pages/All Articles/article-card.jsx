@@ -9,14 +9,16 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Crown, Lock } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export default function ArticleCard({
   article,
   hasSubscription = false,
   onDetailsClick,
 }) {
+  const {user} = useAuth()
   const isPremium = article.isPremium;
-  const canViewDetails = !isPremium || hasSubscription;
+  const canViewDetails = user.dbdata.premiumStatus;
 // console.log("article is in article CARD", article);
   return (
     <Card

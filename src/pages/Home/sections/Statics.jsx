@@ -1,6 +1,44 @@
+import { getAllUser } from "@/apiHandler/userApiHandler";
+import Loading from "@/components/Loading";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import CountUp from "react-countup";
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 
 export default function Statics() {
+  const [totalUsers, setTotalUsers] = useState(0);
+  const [premiumUsers, setPremiumUsers] = useState(0);
+  const [normalUsers, setNormalUsers] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  const statsRef = useRef(null);
+  const isInView = useInView(statsRef, { once: true });
+  console.log(isInView);
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      const res = await getAllUser();
+      if (res.success) {
+        const allUsers = res.data.data;
+        const premium = allUsers.filter((user) => user.premiumStatus === true);
+        const normal = allUsers.filter((user) => !user.premiumStatus);
+
+        setTotalUsers(allUsers.length);
+        setPremiumUsers(premium.length);
+        setNormalUsers(normal.length);
+      } else {
+        console.error("Error loading users:", res.error);
+      }
+      setLoading(false);
+    };
+
+    fetchUsers();
+  }, []);
+
+  if (loading) {
+    return <Loading />;
+  }
+
   return (
     <>
       <div className="text-center my-20">
@@ -14,7 +52,10 @@ export default function Statics() {
         <div className="max-w-5xl xl:px-0 mx-auto">
           <div className="border rounded-xl">
             <div className=" lg:p-8 rounded-xl py-8">
-              <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-y-20 gap-x-12">
+              <div
+                ref={statsRef}
+                className="grid grid-cols-1 sm:grid-cols-3 items-center gap-y-20 gap-x-12"
+              >
                 {/* Stats */}
                 <div className="relative text-center first:before:hidden before:absolute before:-top-full sm:before:top-1/2 before:start-1/2 sm:before:-start-6 before:w-px before:h-20 before:bg-border before:rotate-[60deg] sm:before:rotate-12 before:transform sm:before:-translate-y-1/2 before:-translate-x-1/2 sm:before:-translate-x-0 before:mt-3.5 sm:before:mt-0">
                   <svg
@@ -37,10 +78,16 @@ export default function Statics() {
                   </svg>
                   <div className="mt-3 sm:mt-5">
                     <h3 className="text-lg sm:text-3xl font-semibold">
-                      2,000+
+                      {/* {totalUsers} */}
+                      {isInView ? (
+                        <CountUp end={totalUsers} duration={2} separator="," />
+                      ) : (
+                        0
+                      )}
+                      {/* {isInView ? <CountUp end={totalUsers} duration={1} separator="," /> : 0} */}
                     </h3>
                     <p className="mt-1 text-sm sm:text-base text-muted-foreground">
-                      Acme partners
+                      All Users
                     </p>
                   </div>
                 </div>
@@ -60,9 +107,17 @@ export default function Statics() {
                     </Avatar>
                   </div>
                   <div className="mt-3 sm:mt-5">
-                    <h3 className="text-lg sm:text-3xl font-semibold">85%</h3>
+                    <h3 className="text-lg sm:text-3xl font-semibold">
+                      {/* {normalUsers} */}
+                      {/* <CountUp end={normalUsers} duration={2} separator="," /> */}
+                      {isInView ? (
+                        <CountUp end={normalUsers} duration={2} separator="," />
+                      ) : (
+                        0
+                      )}
+                    </h3>
                     <p className="mt-1 text-sm sm:text-base text-muted-foreground">
-                      Happy customers
+                      Normal Users
                     </p>
                   </div>
                 </div>
@@ -89,9 +144,21 @@ export default function Statics() {
                     <circle cx="6" cy="5" r="3" />
                   </svg>
                   <div className="mt-3 sm:mt-5">
-                    <h3 className="text-lg sm:text-3xl font-semibold">$55M+</h3>
+                    <h3 className="text-lg sm:text-3xl font-semibold">
+                      {/* {premiumUsers} */}
+                      {/* <CountUp end={premiumUsers} duration={2} separator="," /> */}
+                      {isInView ? (
+                        <CountUp
+                          end={premiumUsers}
+                          duration={2}
+                          separator=","
+                        />
+                      ) : (
+                        0
+                      )}
+                    </h3>
                     <p className="mt-1 text-sm sm:text-base text-muted-foreground">
-                      Ads managed yearly
+                      Premium Users
                     </p>
                   </div>
                 </div>

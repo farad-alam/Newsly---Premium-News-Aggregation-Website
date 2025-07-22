@@ -36,9 +36,9 @@ export default function Publisher() {
                 <img
                   src={brand.logo}
                   alt={brand.name}
-                  className="h-10 w-10 object-contain mb-2"
+                  className="h-16 w-16 object-contain mb-2 rounded-2xl"
                 />
-                <span className="text-sm font-medium text-center">
+                <span className="text-lg font-medium text-center">
                   {brand.name}
                 </span>
               </CardContent>
