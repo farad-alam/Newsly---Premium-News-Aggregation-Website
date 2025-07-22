@@ -77,9 +77,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   useEffect(() => {
-
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
+        setisLoading(true);
         const result = await getUserByFirebaseID(user.uid);
         if (!result.success) {
            Swal.fire({

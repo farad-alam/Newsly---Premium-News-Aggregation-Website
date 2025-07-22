@@ -19,6 +19,7 @@ import AdminRoute from "./AdminRoute";
 import PrivateRoute from "./PrivateRoute";
 import Signup from "@/pages/auth/Signup";
 import EditArticles from "@/pages/Edit Aricle/EditArticles";
+import NotFound from "@/pages/Not Found/NotFound";
 
 const router = createBrowserRouter([
   {
@@ -156,6 +157,13 @@ const router = createBrowserRouter([
       },
     ],
   },
+
+  // notfound
+  {
+    path :"*",
+    element : <NotFound/>
+
+  }
 ]);
 
 export default router;

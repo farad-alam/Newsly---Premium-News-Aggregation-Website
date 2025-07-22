@@ -27,6 +27,9 @@ function AddArticle() {
 
   return (
     <main className="flex w-full min-h-screen flex-col items-center justify-center p-24">
+      <div>
+        <h2 className="text-4xl font-semibold py-5">Add New Article</h2>
+      </div>
       {isNormal ? (
         <ArticleLimitNotice />
       ) : (

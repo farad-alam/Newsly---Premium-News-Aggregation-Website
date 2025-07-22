@@ -21,7 +21,7 @@ const root_url = import.meta.env.VITE_ROOT_URL;
 export default function AllArticles() {
   const [filteredArticles, setFilteredArticles] = useState([]);
   const { articles } = useArticles();
-    const [publishers, setPublishers] = useState([]);
+  const [publishers, setPublishers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedPublisher, setSelectedPublisher] = useState("All");
@@ -48,11 +48,11 @@ export default function AllArticles() {
       tag: selectedTags,
       search: searchTerm,
     };
-    console.log("Filter query", filters);
+    // console.log("Filter query", filters);
     const fetchArticlesInEffect = async () => {
       try {
         const articles = await fetchArticles(filters);
-        console.log("Articles from db", articles);
+        // console.log("Articles from db", articles);
         setFilteredArticles(articles);
         setLoading(false);
       } catch (error) {
@@ -87,16 +87,16 @@ export default function AllArticles() {
 
     fetchPublishers();
   }, []);
+  
   const allTags = useMemo(() => {
     const tags = tagOptions.map((option) => option.label);
     return [...new Set(tags)].sort();
   }, []);
 
-
-console.log("selected tags", selectedTags);
+  // console.log("selected tags", selectedTags);
   const handleTagSelect = (tag) => {
     if (!selectedTags.includes(tag)) {
-      setSelectedTags((prevTags)=> [...prevTags, tag]);
+      setSelectedTags((prevTags) => [...prevTags, tag]);
     }
   };
 
@@ -117,15 +117,15 @@ console.log("selected tags", selectedTags);
     setSelectedTags([]);
   };
 
-  if (loading) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-lg">Loading articles...</div>
-        </div>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="container mx-auto px-4 py-8">
+  //       <div className="flex items-center justify-center h-64">
+  //         <div className="text-lg">Loading articles...</div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -143,10 +143,12 @@ console.log("selected tags", selectedTags);
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
           <Input
+            key="search-input"
             placeholder="Search articles by title..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10"
+            autoFocus={true}
           />
         </div>
 

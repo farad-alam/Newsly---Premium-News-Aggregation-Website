@@ -19,6 +19,7 @@ import {
 import Loading from "@/components/Loading";
 import Swal from "sweetalert2";
 import { defaultPhoto } from "./Signup";
+import { createUser } from "@/apiHandler/userApiHandler";
 
 // Validation schema
 const loginSchema = yup.object({
@@ -78,7 +79,7 @@ const Login = () => {
   const handleGoogleLogin = async () => {
     try {
       const signinUser = await signWithGoogle();
-      console.log("signinUser",signinUser);
+      console.log("signinUser", signinUser);
 
       const userData = {
         name: signinUser.user.displayName,
@@ -123,28 +124,6 @@ const Login = () => {
             : "An error occurred during login with google",
       });
     }
-
-    // try {
-    //   await signWithGoogle();
-    //   Swal.fire({
-    //     icon: "success",
-    //     title: "Welcome back!",
-    //     text: "You have successfully logged in with Google.",
-    //     timer: 2000,
-    //     showConfirmButton: false,
-    //   });
-
-    //   navigate(from, { replace: true });
-    // } catch (error) {
-    //   Swal.fire({
-    //     icon: "error",
-    //     title: "Login with google Failed",
-    //     text:
-    //       error instanceof Error
-    //         ? error.message
-    //         : "An error occurred during login with google",
-    //   });
-    // }
   };
 
   if (isLoading) {

@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/card";
 import Swal from "sweetalert2";
 import { createUser } from "@/apiHandler/userApiHandler";
+
 // Password validation schema
 const registerSchema = yup.object({
   name: yup
