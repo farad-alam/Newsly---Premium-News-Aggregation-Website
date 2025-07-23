@@ -30,7 +30,8 @@ import Loading from "@/components/Loading";
 const Navbar1 = ({
   logo = {
     url: "/",
-    src: "https://media.istockphoto.com/id/929047972/vector/world-news-flat-vector-icon-news-symbol-logo-illustration-business-concept-simple-flat.jpg?s=612x612&w=0&k=20&c=5jpcJ7xejjFa2qKCzeOXKJGeUl7KZi9qoojZj1Kq_po=",
+    // src: "https://i.ibb.co/jvjsL9fm/Newsly.png",
+    src: "https://i.ibb.co/rfbq566g/Newsly-favicon.png",
     alt: "Newsly Logo",
     title: "Newsly",
   },
@@ -72,7 +73,7 @@ const Navbar1 = ({
           {/* Left side: Logo + Menu */}
           <div className="flex items-center gap-10">
             {/* Logo */}
-            <a href={logo.url} className="flex items-center gap-2">
+            <a href={logo.url} className="flex items-center rounded-2xl gap-2">
               <img src={logo.src} className="max-h-8" alt={logo.alt} />
               <span className="text-lg font-semibold tracking-tighter">
                 {logo.title}

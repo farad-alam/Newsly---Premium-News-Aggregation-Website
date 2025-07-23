@@ -12,10 +12,10 @@ function Root() {
       {process.env.NODE_ENV === "development" && (
         <TwentyFirstToolbar config={{ plugins: [ReactPlugin] }} />
       )}
-      <div className="pt-8 max-w-[1200px] mx-auto">
+      <div className="pt-8 w-11/12 max-w-[1200px]   mx-auto">
         <Navbar1></Navbar1>
       </div>
-      <div className="pt-6 w-full max-w-[1200px] mx-auto">
+      <div className="pt-6 w-11/12 max-w-[1200px] mx-auto">
         <Outlet></Outlet>
       </div>
       <Footer></Footer>
