@@ -164,7 +164,7 @@ const AddArticleForm = ({ checkNormalUser }) => {
       } else {
         Swal.fire({
           icon: "success",
-          title: "New Article created in bd successfully",
+          title: "New Article created successfully",
           text: `Article with Title: "${newArticle.data.data.title}"  is created`,
         });
       }

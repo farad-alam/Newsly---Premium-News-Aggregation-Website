@@ -13,12 +13,14 @@ import { useAuth } from "@/context/AuthContext";
 
 export default function ArticleCard({
   article,
-  hasSubscription = false,
+  hasSubscription,
   onDetailsClick,
 }) {
   const {user} = useAuth()
   const isPremium = article.isPremium;
-  const canViewDetails = user.dbdata.premiumStatus;
+  
+  const canViewDetails = !isPremium || hasSubscription;
+  console.log("canview details", hasSubscription);
 // console.log("article is in article CARD", article);
   return (
     <Card

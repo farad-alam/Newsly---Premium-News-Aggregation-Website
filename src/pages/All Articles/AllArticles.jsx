@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, use } from "react";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -16,6 +16,7 @@ import { useArticles } from "@/context/ArticleContext";
 import { useAuth } from "@/context/AuthContext";
 import { tagOptions } from "../Add Article/add-article-form";
 import { getAllPublisher } from "@/apiHandler/publisherApiHandler";
+import Loading from "@/components/Loading";
 const root_url = import.meta.env.VITE_ROOT_URL;
 
 export default function AllArticles() {
@@ -26,11 +27,12 @@ export default function AllArticles() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedPublisher, setSelectedPublisher] = useState("All");
   const [selectedTags, setSelectedTags] = useState([]);
-  const { user } = useAuth();
+  const { user, loading : authLoading } = useAuth();
   // const [loading, setLoading] = useState(true);
 
   const navigate = useNavigate();
-  const hasSubscription = user.dbdata.premiumStatus;
+
+  
 
   async function fetchArticles(filters = {}) {
     setLoading(true);
@@ -105,9 +107,7 @@ export default function AllArticles() {
   };
 
   const handleDetailsClick = (articleId) => {
-    // Navigate to article details page
-    // console.log(`Navigate to article details: ${articleId}`);
-    // You can implement navigation logic here
+
     navigate(`/article/${articleId}`);
   };
 
@@ -117,15 +117,12 @@ export default function AllArticles() {
     setSelectedTags([]);
   };
 
-  // if (loading) {
-  //   return (
-  //     <div className="container mx-auto px-4 py-8">
-  //       <div className="flex items-center justify-center h-64">
-  //         <div className="text-lg">Loading articles...</div>
-  //       </div>
-  //     </div>
-  //   );
-  // }
+
+if (authLoading || !user) {
+  return <Loading />;
+}
+
+const hasSubscription = user?.dbdata?.premiumStatus || false;
 
   return (
     <div className="container mx-auto px-4 py-8">
