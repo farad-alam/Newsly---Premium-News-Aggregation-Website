@@ -40,11 +40,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/articles",
-        element: (
-          <PrivateRoute>
-            <AllArticles />
-          </PrivateRoute>
-        ),
+        element: <AllArticles />,
       },
       {
         path: "/article/:id",
@@ -160,10 +156,9 @@ const router = createBrowserRouter([
 
   // notfound
   {
-    path :"*",
-    element : <NotFound/>
-
-  }
+    path: "*",
+    element: <NotFound />,
+  },
 ]);
 
 export default router;

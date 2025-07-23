@@ -4,7 +4,7 @@ A comprehensive news aggregation platform built with React that delivers trendin
 
 ## 🌐 Live Demo
 
-**Live Site:** [https://your-website-url.com](https://your-website-url.com)
+**Live Site:** [https://premium-newspaper.web.app](https://premium-newspaper.web.app)
 
 ## 👨‍💼 Admin Credentials
 
