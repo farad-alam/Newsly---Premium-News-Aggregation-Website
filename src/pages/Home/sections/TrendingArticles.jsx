@@ -86,7 +86,7 @@ export default function TrendingArticles() {
           Stay updated with the hottest news today
         </p>
       </div> */}
-      <div className="relative w-full h-[500px] overflow-hidden">
+      <div className="relative w-full h-[500px] overflow-hidden rounded">
         <AnimatePresence initial={false}>
           <motion.div
             key={trendingArticle[index]._id}
@@ -94,7 +94,7 @@ export default function TrendingArticles() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6 }}
-            className="absolute inset-0 w-full h-full bg-cover bg-center"
+            className="absolute inset-0 w-full h-full bg-cover bg-center rounded-sm"
             style={{ backgroundImage: `url(${trendingArticle[index].image})` }}
           >
             <div className="bg-black/50 dark:bg-black/60 h-full w-full flex items-center px-6 md:px-16">
